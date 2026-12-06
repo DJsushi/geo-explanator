@@ -1,0 +1,19 @@
+node_modules/
+dist/
+shots/
+*.log
+# study notes (source material, not part of the app)
+podklady.pdf
+# editor / agent / machine files
+.claude/
+.idea/
+.vscode/
+.mcp.json
+.bash_profile
+.bashrc
+.gitconfig
+.gitmodules
+.profile
+.ripgreprc
+.zprofile
+.zshrc

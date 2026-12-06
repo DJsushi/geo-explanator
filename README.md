@@ -30,15 +30,19 @@ Requires Node 20+ and a browser with WebGL.
 - `src/main.ts`: builds the text column, the single WebGL renderer, scene switching (IntersectionObserver + fade).
 - `public/earth.jpg`: NASA Blue Marble (public domain, via Wikimedia Commons).
 
-## Checking the page by screenshot (what was used while building)
+## Checking the page by screenshot
 
-The sandboxed Playwright MCP browser was unavailable here, so screenshots were taken with Python Playwright
-and the system Chromium (NixOS), against the dev server above:
+`scripts/shot.py` opens the dev server (`http://127.0.0.1:5173/`), scrolls `#ch-<key> section[n]` into view,
+optionally runs a JS snippet, saves `shots/<prefix>-<key><n>.png` and prints console errors. Start `npm run dev` first.
 
 ```sh
-nix-shell -p python3Packages.playwright --run 'python shot.py 1440 900 out top rotation:0'
+# python3 + playwright + a system Chromium (NixOS example)
+nix-shell -p python3Packages.playwright --run \
+  'python scripts/shot.py 1440 900 d top rotation:0 tides:1 seismic:1'
+python scripts/shot.py 390 844 m top rotation:0          # mobile size
+REDUCED=1 python scripts/shot.py 1440 900 r seismic:1     # prefers-reduced-motion
 ```
 
-with a small script that opens `http://127.0.0.1:5173/`, scrolls `#ch-<key> section[n]` into view and saves
-`<prefix>-<key><n>.png`, printing console errors. Launch Chromium with
-`--use-angle=swiftshader --enable-unsafe-swiftshader` so WebGL works headless.
+Environment: `CHROMIUM` (path to the browser, default: `chromium` on PATH), `SHOT_DIR` (default `shots/`),
+`REDUCED=1`. Chromium is launched with `--use-angle=swiftshader --enable-unsafe-swiftshader` so WebGL works
+headless. The step syntax is `key:sectionIndex[:js]`; `top` scrolls to the page top.

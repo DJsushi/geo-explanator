@@ -135,3 +135,18 @@ input[type='range']::-moz-range-thumb { width: 12px; height: 12px; border-radius
   html { scroll-behavior: auto; }
   * { transition-duration: 0.01ms !important; }
 }
+
+/* ---------- plots ---------- */
+.plot { margin: 0; }
+.plot svg { width: 100%; height: auto; display: block; }
+.plot text { font: 400 10px var(--mono); fill: var(--mute); }
+.plot .lab { font-family: var(--sans); }
+.plot path { fill: none; }
+.plot .axis, .plot .tick { stroke: var(--mute); stroke-width: 1; }
+.plot .grid { stroke: var(--line); stroke-width: 1; }
+.plot .mark { stroke: var(--amber); stroke-width: 1; stroke-dasharray: 3 3; }
+.plot .s { stroke-width: 1.8; stroke-linejoin: round; }
+.plot .a { stroke: var(--cool); }
+.plot .b { stroke: var(--amber); }
+.plot .c { stroke: var(--mute); stroke-width: 1.2; }
+.plot figcaption { font-size: 0.8rem; line-height: 1.4; color: var(--mute); margin-top: 0.3rem; }

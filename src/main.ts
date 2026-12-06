@@ -27,6 +27,8 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 const textOf = (c: ChapterDef) => (t.chapters as Record<string, ChapterText>)[c.key]
 const params = new Map<string, Record<string, number>>()
 const readouts = new Map<string, HTMLElement>()
+const plotEls = new Map<string, HTMLElement>()
+const plotKey = new Map<string, string>()
 
 function buildText() {
   const main = $('text')
@@ -56,7 +58,8 @@ function buildText() {
       })
       const here = c.controls.filter((d) => d.section === si)
       const ro = c.readouts.filter((r) => r.section === si)
-      if (here.length || ro.length) {
+      const pl = (c.plots ?? []).filter((q) => q.section === si)
+      if (here.length || ro.length || pl.length) {
         const box = document.createElement('div')
         box.className = 'instrument'
         here.forEach((d) => box.append(makeControl(d, tx, p)))
@@ -66,6 +69,14 @@ function buildText() {
           dl.innerHTML = `<dt>${rich(tx.readouts[r.id])}</dt><dd>–</dd>`
           readouts.set(`${c.key}.${r.id}`, dl.querySelector('dd')!)
           box.append(dl)
+        })
+        pl.forEach((q) => {
+          const fig = document.createElement('figure')
+          fig.className = 'plot'
+          fig.innerHTML = `<div></div><figcaption>${rich(tx.plots![q.id])}</figcaption>`
+          plotEls.set(`${c.key}.${q.id}`, fig.firstElementChild as HTMLElement)
+          fig.firstElementChild!.innerHTML = q.draw(p) // reserve the height before the chapter is first shown
+          box.append(fig)
         })
         sec.append(box)
       }
@@ -128,6 +139,14 @@ function makeCtx(c: ChapterDef): Ctx {
 }
 
 let current: ChapterDef | null = null
+/** redraw a chapter's plots only when its control values changed */
+function drawPlots(c: ChapterDef) {
+  const p = params.get(c.key)!
+  const key = Object.values(p).join(',')
+  if (plotKey.get(c.key) === key) return
+  plotKey.set(c.key, key)
+  c.plots?.forEach((q) => (plotEls.get(`${c.key}.${q.id}`)!.innerHTML = q.draw(p)))
+}
 function activate(c: ChapterDef) {
   current?.module.dispose()
   disposeScene(scene)
@@ -206,6 +225,7 @@ function frame(now: number) {
   const dt = Math.min((now - last) / 1000, 0.05)
   last = now
   current?.module.update(dt)
+  if (current) drawPlots(current)
   camera.updateMatrixWorld()
   for (const l of labels) {
     if (l.target instanceof THREE.Object3D) l.target.getWorldPosition(v)

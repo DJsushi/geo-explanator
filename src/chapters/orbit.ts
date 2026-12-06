@@ -1,6 +1,8 @@
 import * as THREE from 'three'
 import { fmt, locale, t } from '../i18n'
 import { COLORS, makeEarth } from './earth'
+import { plot } from '../ui/plot'
+import { I0, dailyInsolation, distanceFactor } from './insolation'
 import type { ChapterDef, ChapterModule, Ctx } from './types'
 
 const EPS = (23.44 * Math.PI) / 180
@@ -126,6 +128,7 @@ const mod: ChapterModule = {
     const h = 90 - Math.abs(ctx.params.lat - dec / DEG)
     ctx.setReadout('decl', signed(dec / DEG))
     ctx.setReadout('noon', h >= 0 ? `${fmt(h, 1)} ${t.units.deg}` : t.chapters.orbit.labels.below)
+    ctx.setReadout('insol', `${fmt(h > 0 ? I0 * distanceFactor(d) * Math.sin(h * DEG) : 0)} ${t.units.irr}`)
   },
 
   dispose() {},
@@ -135,16 +138,39 @@ const def: ChapterDef = {
   key: 'orbit',
   module: mod,
   controls: [
-    { id: 'day', kind: 'range', section: 1, min: 1, max: 365, step: 1, value: D_SOLSTICE, format: dayDate },
+    { id: 'day', kind: 'range', section: 2, min: 1, max: 365, step: 1, value: D_SOLSTICE, format: dayDate },
     {
-      id: 'lat', kind: 'range', section: 2, min: -90, max: 90, step: 1, value: 50,
+      id: 'lat', kind: 'range', section: 6, min: -90, max: 90, step: 1, value: 50,
       format: (v) => `${fmt(Math.abs(v))}${t.units.deg} ${v < 0 ? t.units.south : t.units.north}`,
     },
   ],
   formulas: [
-    { section: 1, tex: '\\sin\\delta = \\sin\\varepsilon\\,\\sin\\lambda_\\odot,\\quad \\varepsilon = 23{,}44^\\circ' },
-    { section: 2, tex: 'h = 90^\\circ - |\\varphi - \\delta|' },
+    { section: 2, tex: '\\sin\\delta = \\sin\\varepsilon\\,\\sin\\lambda_\\odot,\\quad \\varepsilon \\approx 23{,}45^\\circ' },
+    { section: 3, tex: 'h = 90^\\circ - |\\varphi - \\delta|' },
+    { section: 4, tex: 'I_S = I_0 \\left(\\frac{r}{r_S}\\right)^{2}' },
+    { section: 5, tex: 'I_h = I_S \\cos z_S' },
+    { section: 5, tex: 'I_h = I_0 \\left(\\frac{r}{r_S}\\right)^{2} \\left(\\sin\\varphi\\sin\\delta_S + \\cos\\varphi\\cos\\delta_S\\cos t_S\\right)' },
   ],
-  readouts: [{ id: 'decl', section: 1 }, { id: 'noon', section: 2 }],
+  readouts: [{ id: 'decl', section: 2 }, { id: 'noon', section: 6 }, { id: 'insol', section: 6 }],
+  plots: [
+    {
+      id: 'insol',
+      section: 6,
+      draw: (p) => {
+        const days = Array.from({ length: 74 }, (_, i) => Math.min(365, 1 + i * 5))
+        const curve = (lat: number): [number, number][] => days.map((d) => [d, dailyInsolation(lat, d)])
+        const m = t.chapters.orbit.axes.month
+        return plot({
+          x: [1, 365],
+          y: [0, 600],
+          series: [{ pts: curve(0), cls: 'c' }, { pts: curve(p.lat), cls: 'a' }],
+          xticks: [1, 91, 182, 274].map((d, i) => [d, m[i]]),
+          yticks: [0, 200, 400, 600].map((v) => [v, String(v)]),
+          mark: p.day,
+          ylab: t.units.irr,
+        })
+      },
+    },
+  ],
 }
 export default def

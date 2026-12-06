@@ -19,6 +19,8 @@ export const cs = {
     north: 's. š.',
     south: 'j. š.',
     deg: '°',
+    irr: 'W·m⁻²',
+    hour: 'h',
   },
   ui: { on: 'zapnuto', off: 'vypnuto' },
   chapters: {
@@ -111,38 +113,74 @@ export const cs = {
       title: 'Oběh kolem Slunce a roční období',
       sections: [
         {
-          heading: 'Oběh a jeho důkazy',
+          heading: 'Oběh Země',
           p: [
-            'Země obíhá kolem společného těžiště se Sluncem. To leží tak blízko středu Slunce, že stačí počítat s pohybem kolem nehybného Slunce podle Keplerových zákonů.',
-            'Oběh dokazuje **roční paralaxa hvězd** (Proxima Centauri 0,763″, Sirius 0,376″, Polárka 0,008″) a **aberace světla** s konstantou 20,5″.',
+            'Země obíhá kolem společného těžiště se Sluncem. To leží tak blízko středu Slunce, že stačí počítat s pohybem kolem nehybného Slunce podle Keplerových zákonů. Hmotnost Země je vůči Slunci zanedbatelná, a tak bylo dlouho jasné, že Země obíhá kolem Slunce, a ne naopak.',
+            'Zdánlivý roční pohyb Slunce se promítá na nebeskou sféru jako kružnice, **ekliptika**. Polohu Země na hvězdné sféře během roku určuje 12 ekliptikálních souhvězdí. Doba jednoho oběhu je **siderický rok**.',
+          ],
+        },
+        {
+          heading: 'Důkazy oběhu',
+          p: [
+            '**Roční paralaxa hvězd** je velká poloosa zdánlivé paralaktické elipsy, tedy úhel, pod kterým je ze hvězdy vidět poloměr zemské dráhy: Proxima Centauri 0,763″, Sirius 0,376″, Polárka 0,008″.',
+            '**Aberace světla** je jev, kdy se pohybující se pozorovatel dívá na zdroj v jiném směru, než by ho viděl v klidu. Ze sinové věty plyne $\\sin\\alpha = (v/c)\\sin\\beta$, kde $v$ je rychlost Země a $c$ rychlost světla. Pro $\\beta = 90°$ vyjde **aberační konstanta** 20,5″. Roční aberace na rozdíl od paralaxy nezávisí na vzdálenosti hvězdy, denní aberace je asi 0,3″.',
           ],
         },
         {
           heading: 'Sklon osy a roční období',
           p: [
-            'Osa zůstává při oběhu rovnoběžná sama se sebou a svírá s rovinou ekliptiky 66°33′. Rovník proto svírá s ekliptikou úhel $\\varepsilon = 23{,}44°$ a Slunce stojí v poledne kolmo nad stále jinou šířkou, tzv. **podslunečným bodem**.',
-            'Na letní slunovrat (21. 6.) je to obratník Raka, na zimní (22. 12.) obratník Kozoroha, o rovnodennostech (21. 3., 23. 9.) rovník. Táhni za datum a sleduj i terminátor, tedy hranici dne a noci.',
+            'Osa zůstává při oběhu rovnoběžná sama se sebou a svírá s rovinou ekliptiky 66°33′. Rovník proto svírá s ekliptikou 23°27′ a Slunce stojí v poledne kolmo nad stále jinou šířkou, tzv. **podslunečným bodem**. Tento sklon je příčinou ročních období.',
+            'Na letní slunovrat (21. 6.) je Slunce kolmo nad obratníkem Raka a začíná astronomické léto. Na podzimní rovnodennost (23. 9.) je kolmo nad rovníkem a začíná podzim. Na zimní slunovrat (22. 12.) je nad obratníkem Kozoroha a začíná zima. Na jarní rovnodennost (21. 3.) je zase nad rovníkem a začíná jaro. Táhni za datum a sleduj i terminátor, tedy hranici dne a noci.',
+            'Úhel dopadu paprsků v poledne je $90° - (\\varphi - \\varepsilon)$ o letním slunovratu, $90° - \\varphi$ o rovnodennostech a $90° - (\\varphi + \\varepsilon)$ o zimním slunovratu. Společný vztah je v dalším oddílu.',
           ],
         },
         {
           heading: 'Výška Slunce nad obzorem',
           p: [
-            'Rozhoduje úhel dopadu paprsků. V poledne je Slunce v šířce $\\varphi$ ve výšce $h = 90° - |\\varphi - \\delta|$. Podle ní se dělí klimatické pásy: v tropech je polední Slunce vždy vysoko (43° až 90°), v polárních pásech někdy vůbec nevyjde.',
-            'Na horní hranici atmosféry dopadá na plochu kolmou k paprskům solární konstanta $I_0 = 1366$ W·m⁻². Na vodorovnou plochu pak $I_h = I_S \\cos z_S$, kde $z_S = 90° - h$.',
+            'Rozhoduje úhel dopadu paprsků. V poledne je Slunce v šířce $\\varphi$ ve výšce $h = 90° - |\\varphi - \\delta|$, kde $\\delta$ je šířka podslunečného bodu.',
+            'Podle výšky Slunce se dělí **klimatické pásy**. V tropickém pásu je polední Slunce vždy vysoko (43° až 90°). V mírných pásech obou polokoulí se mění od nízkého po vysoké. V polárních pásech někdy Slunce vůbec nevyjde.',
           ],
         },
         {
-          heading: 'Nestejně dlouhá období',
+          heading: 'Solární konstanta',
           p: [
-            'Země se na dráze pohybuje nestejně rychle, proto jsou astronomická roční období různě dlouhá. Na severní polokouli je nejdelší léto a nejkratší zima. V přísluní dostává Země o 3,44 % více záření než $I_0$, v odsluní o 3,23 % méně.',
+            '**Solární konstanta** $I_0 = 1366$ W·m⁻² je celková intenzita záření Slunce, které dopadá na horní hranici atmosféry na plochu kolmou k paprskům při střední vzdálenosti Země–Slunce (1 AU).',
+            'Skutečná intenzita závisí na okamžité vzdálenosti: $I_S = I_0\\,(r/r_S)^2$. V přísluní je o 3,44 % větší než $I_0$, v odsluní o 3,23 % menší. Pro severní polokouli jsou tak astronomicky příznivější zimy a méně příznivá léta než pro jižní.',
+          ],
+        },
+        {
+          heading: 'Insolace na vodorovnou plochu',
+          p: [
+            '**Insolace** je intenzita záření na jednotku vodorovné plochy za jednotku času. Paprsky dopadají šikmo, proto $I_h = I_S \\cos z_S$, kde $z_S = 90° - h$ je zenitová vzdálenost Slunce.',
+            'Po dosazení ($\\varphi$ je šířka, $\\delta_S$ šířka podslunečného bodu a $t_S$ hodinový úhel Slunce) dostaneme **extraterestrální insolaci**: intenzitu záření na vodorovnou plochu na horní hranici atmosféry.',
+          ],
+        },
+        {
+          heading: 'Roční režim insolace',
+          p: [
+            'Roční průběh insolace se nazývá **solární klima**. Na **rovníku** jsou dvě maxima kolem rovnodenností a dvě minima kolem slunovratů, rozkmit je malý.',
+            'V **mimotropických šířkách** je jedno minimum a jedno maximum. V den letního slunovratu dostane pól o 36 % víc než rovník a druhotné maximum je kolem 40° s. š. O rovnodennostech jsou hodnoty souměrné kolem rovníku. V zimě je rozdíl mezi rovníkem a pólem největší.',
+            'Nestejná rychlost Země vyrovnává úhrny insolace ve stejných šířkách severní a jižní polokoule ve stejných obdobích.',
+            'Nastav šířku a datum. Graf ukazuje denní průměr extraterestrální insolace během roku pro tvou šířku a pro rovník (šedě).',
+          ],
+        },
+        {
+          heading: 'Nestejně dlouhá období a kalendář',
+          p: [
+            'Země se na dráze pohybuje nestejně rychle, proto jsou astronomická roční období různě dlouhá. Na severní polokouli je nejdelší léto a nejkratší zima. Léto a podzim se prodlužují, zima a jaro zkracují.',
+            'Základem kalendáře je **tropický rok**, tedy doba mezi dvěma průchody Slunce jarním bodem. Je asi o 20 minut kratší než siderický. Meteory se hojněji vyskytují v druhé polovině noci.',
           ],
         },
         {
           heading: 'Milankovičovy cykly',
           p: [
-            'Parametry dráhy se pomalu mění a podle Milankovičovy hypotézy (1930) řídí střídání glaciálů a interglaciálů čtvrtohor.',
-            'Sklon osy kolísá mezi 22°04′ a 24°34′ s periodou 41 000 let. Délka perihelu se mění s periodou 21 000 let kvůli precesi. Výstřednost dráhy $e$ (0,0007 až 0,0658) má periodu asi 100 000 let.',
-            'Zalednění vzniká při relativně teplé zimě a chladném létě na severní polokouli: při nejmenším sklonu osy, největší výstřednosti a perihelu blízko 90° nebo 270°.',
+            'Parametry dráhy se pomalu mění. Podle Milankovičovy astronomické hypotézy (1930) vysvětlují klimatickou cykličnost čtvrtohor, tedy střídání **glaciálů** (stadiálů a interstadiálů) a **interglaciálů**. Glaciály se jmenují Günz, Mindel, Riss a Würm (před nimi Donau), s teplejšími mezidobími mezi nimi.',
+            '**Sklon osy** $\\varepsilon$ kolísá mezi 22°04′ a 24°34′ s periodou 41 000 let. Větší sklon znamená vyšší Slunce v létě (teplejší léto) a nižší v zimě (chladnější zima).',
+            '**Délka perihelu** $\\Pi$ je úhlová vzdálenost přísluní od jarního bodu, perioda je 21 000 let a plyne z precese. Země je tak nejblíž Slunci v různých částech roku. V přísluní je období kratší a teplejší.',
+            'Při $\\Pi = 0°$ je přísluní o jarní rovnodennosti a odsluní o podzimní. Při $90°$ je přísluní o zimním slunovratu: zima je kratší a teplejší, léto delší a chladnější. Při $180°$ je přísluní o podzimní rovnodennosti. Při $270°$ je přísluní o letním slunovratu: léto je kratší a teplejší, zima delší a chladnější.',
+            '**Výstřednost** dráhy $e$ kolísá od 0,0007 do 0,0658 s periodou asi 100 000 let. Čím je období kratší, tím je teplejší.',
+            'Zalednění vzniká při relativně teplé zimě a chladném létě na severní polokouli: při nejmenším sklonu osy, největší výstřednosti a perihelu blízko 90° nebo 270°. Pak se hodně ledu nahromadí a málo roztaje.',
+            '**Ekvivalentní šířka** pro 65° s. š. je šířka, která dostává v létě dnes stejně tepla, jako dostávala 65° s. š. v minulosti. Její růst znamená méně záření a ochlazení, pokles oteplení.',
           ],
         },
       ],
@@ -150,8 +188,10 @@ export const cs = {
         day: { label: 'Datum' },
         lat: { label: 'Zeměpisná šířka' },
       },
-      readouts: { decl: 'Šířka podslunečného bodu', noon: 'Polední výška Slunce' },
+      readouts: { decl: 'Šířka podslunečného bodu', noon: 'Polední výška Slunce', insol: 'Polední insolace na horní hranici atmosféry' },
+      plots: { insol: 'Denní průměr extraterestrální insolace během roku. Svislá čára je zvolené datum, šedá křivka je rovník.' },
       caption: 'Vzdálenosti a velikosti nejsou v měřítku. Sklon osy je skutečný.',
+      axes: { month: ['I', 'IV', 'VII', 'X'] },
       labels: {
         spring: 'jarní rovnodennost',
         summer: 'letní slunovrat',
@@ -299,6 +339,7 @@ export const cs = {
         lat: { label: 'Šířka pozorovatele' },
       },
       readouts: { amp: 'Amplituda přílivu', kind: 'Příliv', crit: 'Mezní šířka jednodenního dmutí', type: 'Příliv na tvé šířce' },
+      plots: { tide: 'Výška hladiny během jednoho lunárního dne (24 h 50 min) na zvolené šířce, jen vliv Měsíce. Šedá čára je střední úroveň (SUM).' },
       caption: 'Elipsoid je zvětšen a Měsíc leží blíž, než odpovídá měřítku. Slunce je ve skutečnosti 400krát dál.',
       labels: {
         moon: 'Měsíc', sun: 'Slunce, velmi daleko', spring: 'skočný', neap: 'hluchý', between: 'přechodný', new: 'nov', full: 'úplněk', quarter: 'čtvrť',

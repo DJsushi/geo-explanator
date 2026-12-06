@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { fmt, t } from '../i18n'
 import { COLORS, earthMaterial } from './earth'
+import { plot } from '../ui/plot'
 import type { ChapterDef, ChapterModule, Ctx } from './types'
 
 const R_OCEAN = 1.22 // lowest water level (1.22 − 0.73·0.26 ≈ 1.03) stays above the solid Earth
@@ -23,6 +24,7 @@ const sunDir = new THREE.Vector3(1, 0, 0)
 const moonDir = new THREE.Vector3()
 const n = new THREE.Vector3()
 const RAD = Math.PI / 180
+const LUNAR_DAY = 24 + 50 / 60 // hours between two upper culminations of the Moon
 
 /** latitude circle on the solid Earth: unit circle, scaled and lifted by update */
 function parallel(color: number, opacity: number) {
@@ -161,5 +163,28 @@ const def: ChapterDef = {
     { section: 1, tex: '\\gamma_S = \\frac{2\\,G\\,M_S\\,r_Z}{r^3}' },
   ],
   readouts: [{ id: 'amp', section: 2 }, { id: 'kind', section: 2 }, { id: 'crit', section: 4 }, { id: 'type', section: 4 }],
+  plots: [
+    {
+      id: 'tide',
+      section: 4,
+      draw: (p) => {
+        // lunar-day water level at latitude φ for a Moon of declination δ: P2(sin φ sin δ + cos φ cos δ cos H)
+        const phi = p.lat * RAD
+        const dec = p.dec * RAD
+        const pts: [number, number][] = Array.from({ length: 101 }, (_, i) => {
+          const H = (i / 100) * 2 * Math.PI
+          return [(i / 100) * LUNAR_DAY, P2(Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(H))]
+        })
+        const mean = pts.reduce((a, q) => a + q[1], 0) / pts.length
+        return plot({
+          x: [0, LUNAR_DAY],
+          y: [-0.6, 1.1],
+          series: [{ pts: [[0, mean], [LUNAR_DAY, mean]], cls: 'c' }, { pts, cls: 'a' }],
+          xticks: [0, 6, 12, 18, 24].map((h) => [h, String(h)]),
+          xlab: t.units.hour,
+        })
+      },
+    },
+  ],
 }
 export default def

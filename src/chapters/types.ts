@@ -8,6 +8,8 @@ export interface ChapterText {
   readouts: Record<string, string>
   caption: string
   labels: Record<string, string>
+  /** figcaptions of the plots, by plot id */
+  plots?: Record<string, string>
 }
 
 export interface Label {
@@ -57,4 +59,6 @@ export interface ChapterDef {
   formulas: { section: number; tex: string }[]
   /** live readout ids, placed under a section */
   readouts: { id: string; section: number }[]
+  /** small SVG plots under a section, redrawn when a control of the chapter changes */
+  plots?: { id: string; section: number; draw(p: Record<string, number>): string }[]
 }

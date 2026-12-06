@@ -2,6 +2,16 @@
   "name": "geo-explanator",
   "private": true,
   "version": "0.1.0",
+  "description": "Interactive 3D explainer of Earth's motions, tides and seismology (Czech)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DJsushi/geo-explanator.git"
+  },
+  "homepage": "https://djsushi.github.io/geo-explanator/",
+  "engines": {
+    "node": ">=20.19"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

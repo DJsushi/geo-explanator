@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { fmt, t } from '../i18n'
 import { COLORS, earthMaterial } from './earth'
 import { DT, FOCUS_Y, R_CMB, R_ICB, R_MOHO, shadowZone, traceRay, type Ray } from './rays'
+import { plot, type Series } from '../ui/plot'
 import { makeSurfaceWaves } from './surfaceWaves'
 import type { ChapterDef, ChapterModule, Ctx } from './types'
 
@@ -29,6 +30,34 @@ const LAYER_R = [0.895, 0.843, 0.219]
 const LAYER_MID: [number, number][] = [[0.97, 100], [0.917, 110], [0.869, 119], [0.7, 128], [0.42, 165], [0.208, 70], [0.14, 150]]
 const LAYER_KEYS = ['la', 'lb', 'lc', 'ld', 'le', 'lf', 'lg']
 const pow10 = (x: number) => 10 ** x
+const STEP_MIN = (DT * 6378) / 13.7 / 60 // model minutes per ray step (R = 6378 km)
+
+let hodo: Series[] | null = null
+/** travel time (min) against epicentral distance (°) of the surface exits of the model rays, split where the curve jumps */
+function hodochrones(): Series[] {
+  if (hodo) return hodo
+  hodo = []
+  for (const kind of ['P', 'S'] as const) {
+    // dense takeoffs, including the fine sweep where rays start to graze the core
+    const angles = Array.from({ length: 600 }, (_, i) => (i / 600) * 1.5)
+    if (kind === 'P') for (let x = 0.3; x < 0.4; x += 0.0004) angles.push(x)
+    const hits = angles.map((a) => traceRay(kind, a))
+      .filter((r) => r.stop === 'surface')
+      .map((r): [number, number] => [r.exit, r.end * STEP_MIN])
+      .sort((a, b) => a[0] - b[0])
+    let seg: [number, number][] = []
+    for (const h of hits) {
+      const last = seg[seg.length - 1]
+      if (last && (h[0] - last[0] > 4 || Math.abs(h[1] - last[1]) > 2)) {
+        if (seg.length > 1) hodo.push({ pts: seg, cls: kind === 'P' ? 'a' : 'b' })
+        seg = []
+      }
+      seg.push(h)
+    }
+    if (seg.length > 1) hodo.push({ pts: seg, cls: kind === 'P' ? 'a' : 'b' })
+  }
+  return hodo
+}
 
 const takeoffs = Array.from({ length: N_RAYS }, (_, i) => ((i / (N_RAYS - 1)) * 2 - 1) * 86 * DEG)
 
@@ -248,5 +277,23 @@ const def: ChapterDef = {
     { section: 8, tex: '\\log E = 11{,}8 + 1{,}5\\,M' },
   ],
   readouts: [{ id: 'shadow', section: 1 }, { id: 'energy', section: 8 }],
+  plots: [
+    {
+      id: 'hodo',
+      section: 1,
+      draw: () => {
+        const series = hodochrones()
+        const top = Math.max(...series.flatMap((s) => s.pts.map((p) => p[1])))
+        return plot({
+          x: [0, 180],
+          y: [0, Math.ceil(top / 5) * 5],
+          series,
+          xticks: [0, 45, 90, 135, 180].map((v) => [v, `${v}°`]),
+          yticks: [0, 10, 20].map((v) => [v, String(v)]),
+          ylab: t.units.min,
+        })
+      },
+    },
+  ],
 }
 export default def

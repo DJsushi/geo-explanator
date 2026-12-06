@@ -7,7 +7,7 @@ export const cs = {
   },
   masthead: {
     title: 'Země v pohybu',
-    lead: 'Rotace, oběh, precese, slapy a seismické vlny. Šest modelů, které si můžeš roztočit sám. Výklad vychází z poznámek k fyzické geografii.',
+    lead: 'Rotace, oběh, precese, slapy a seismické vlny. Sedm modelů, které si můžeš roztočit sám. Výklad vychází z poznámek k fyzické geografii.',
     scroll: 'Čti dál. Scéna se mění s kapitolou.',
   },
   nav: { label: 'Kapitoly', plate: 'Tabule' },
@@ -21,10 +21,14 @@ export const cs = {
     deg: '°',
     irr: 'W·m⁻²',
     hour: 'h',
+    min: 'min',
+    mya: 'mil. let zpět',
+    kyr: 'tis. let',
     acc: 'm·s⁻²',
     degph: '°/h',
   },
   ui: { on: 'zapnuto', off: 'vypnuto' },
+  overview: { title: 'Přehled a hledání (/)', search: 'Hledat v textu…', none: 'Nic nenalezeno.', close: 'Zavřít' },
   chapters: {
     rotation: {
       nav: 'Rotace Země',
@@ -66,7 +70,7 @@ export const cs = {
           heading: 'Důsledky rotace',
           p: [
             'Rotace způsobuje **vychylování pohybujících se objektů** (Coriolisova síla), **střídání dne a noci** s denním rytmem dějů a denním chodem meteorologických prvků, **pohyb slapové vlny** a **zdánlivý pohyb nebeské sféry**.',
-            'Rotace také dává Zemi její **tvar**: odstředivá síla vytváří rovníkové vzdutí a polární zploštění. Jak se rotace zpomaluje, zploštění se pomalu zmenšuje.',
+            'Rotace také dává Zemi její **tvar**: odstředivá síla vytváří rovníkové vzdutí a polární zploštění. Další tvary najdeš v další kapitole.',
           ],
         },
         {
@@ -83,8 +87,66 @@ export const cs = {
         oblate: { label: 'Zvětšené zploštění' },
       },
       readouts: { speed: 'Obvodová rychlost', centr: 'Odstředivé zrychlení' },
+      plots: { day: 'Délka dne podle přírůstků fosilních korálů: kambrium 21 h, perm a karbon 22,5 až 22,8 h (zde 22,65 h), konec křídy 23,67 h.' },
       caption: 'Rotace je zrychlena. Délka šipky odpovídá rychlosti bodu, ne uražené dráze. Zploštění je zvětšeno, ve skutečnosti je mnohem menší.',
       labels: { pole: 'severní pól', equator: 'rovník', point: 'bod' },
+    },
+    shape: {
+      nav: 'Tvary Země',
+      title: 'Tvary Země',
+      sections: [
+        {
+          heading: 'Koule, nebo ne?',
+          p: [
+            'Z dálky vypadá Země jako koule a v prvním přiblížení jí také je. Její skutečný tvar ale určuje to, co na ni působí: rotace, rozložení hmoty a slapové síly.',
+            'Vpravo je jedna planeta ve čtyřech tvarech. Všechny odchylky jsou **silně zvětšené**, jinak by na kouli nebyly poznat. Poloměr na rovníku je 6378 km. Modrá drátěná koule je přesná koule, takže vidíš, kde se tvar od ní liší.',
+          ],
+        },
+        {
+          heading: 'Rotační elipsoid',
+          p: [
+            'Rotace uděluje každému bodu odstředivé zrychlení, největší na rovníku a nulové na pólech. Hmota se proto na rovníku hromadí. Vznikají **rovníkové přebytky hmoty** a Země je **rotační elipsoid** zploštělý u pólů.',
+            'Míru zploštění udává $f$ z rovníkového poloměru $a$ a polárního $c$. Skutečné $c$ je asi 6357 km a zploštění asi 1/298 (údaj mimo poznámky). V modelu je zploštění zvětšeno asi 30krát. Právě rovníkové přebytky způsobují precesi.',
+            'Přepínej tvary jezdcem. Vypni modrou kouli, pokud ti překáží.',
+          ],
+        },
+        {
+          heading: 'Geoid',
+          p: [
+            'Skutečná hladina oceánů bez slapů a větru není elipsoid, ale plocha stejné tíže, **geoid**. Kontinenty, pohoří a nestejně hustá hornina pod nimi ji zvlní: odchylky od elipsoidu jsou nanejvýš kolem 100 m (údaj mimo poznámky).',
+            'Tvar na obrázku je jen schematický a asi 1500krát zvětšený. Platí pro něj to, co poznámky říkají o rotaci: přerozdělení hmoty mění moment setrvačnosti a tím i polohu osy vůči povrchu.',
+          ],
+        },
+        {
+          heading: 'Přílivový elipsoid',
+          p: [
+            'Měsíc tahá za vodu a vytváří **přílivový elipsoid**. Ten je protažený na opak než rotační: ve směru k Měsíci, se dvěma vzdutími na protilehlých stranách. Jde o stav statické rovnováhy a elipsoid se otočí kolem své osy jednou za oběh Měsíce.',
+            'Teoretická výška přílivu je v průměru jen 0,8 m, v modelu je zvětšena stovkykrát. Vidíš ho podrobně v kapitole o slapech.',
+          ],
+        },
+        {
+          heading: 'Tvar se mění',
+          p: [
+            'Polární zploštění se dlouhodobě zmenšuje. Litosférické desky se proto pomalu posouvají k rovníku, což způsobuje pólová síla (kapitola o precesi). Je největší na 45° šířky.',
+            'Tvar tedy není hotová věc. Mění ho rotace, pohyby desek, ledovce i oceány, a ty zase mění moment setrvačnosti a polohu pólů.',
+          ],
+        },
+      ],
+      controls: {
+        shape: { label: 'Tvar' },
+        ref: { label: 'Modrá srovnávací koule' },
+        spin: { label: 'Rotace Země' },
+      },
+      readouts: { real: 'Skutečná odchylka od koule' },
+      modes: ['koule', 'elipsoid', 'geoid', 'příliv'],
+      real: [
+        '0 m (ideální koule)',
+        '21 km (rovník proti pólu, mimo poznámky)',
+        '100 m, nejvýš (od elipsoidu, mimo poznámky)',
+        '0,8 m (teoretický příliv)',
+      ],
+      caption: 'Všechny odchylky od koule jsou zvětšené, nejvíc geoid. Modrá drátěná koule má poloměr 1.',
+      labels: { moon: 'Měsíc', pole: 'severní pól', equator: 'rovník', axis: 'osa rotace' },
     },
     coriolis: {
       nav: 'Coriolisova síla',
@@ -227,7 +289,11 @@ export const cs = {
         lat: { label: 'Zeměpisná šířka' },
       },
       readouts: { decl: 'Šířka podslunečného bodu', noon: 'Polední výška Slunce', insol: 'Polední insolace na horní hranici atmosféry' },
-      plots: { insol: 'Denní průměr extraterestrální insolace během roku. Svislá čára je zvolené datum, šedá křivka je rovník.' },
+      plots: {
+        insol: 'Denní průměr extraterestrální insolace během roku. Svislá čára je zvolené datum, šedá křivka je rovník.',
+        noon: 'Polední výška Slunce během roku na zvolené šířce.',
+        milan: 'Schematicky: sklon osy (modře, 41 000 let), precese perihelu (žlutě, 21 000 let) a výstřednost (šedě, 100 000 let). Fáze jsou libovolné.',
+      },
       caption: 'Vzdálenosti a velikosti nejsou v měřítku. Sklon osy je skutečný.',
       axes: { month: ['I', 'IV', 'VII', 'X'] },
       labels: {
@@ -391,7 +457,7 @@ export const cs = {
         lat: { label: 'Šířka pozorovatele' },
       },
       readouts: { amp: 'Amplituda přílivu', kind: 'Příliv', crit: 'Mezní šířka jednodenního dmutí', type: 'Příliv na tvé šířce' },
-      plots: { tide: 'Výška hladiny během jednoho lunárního dne (24 h 50 min) na zvolené šířce, jen vliv Měsíce. Šedá čára je střední úroveň (SUM).' },
+      plots: { month: 'Amplituda přílivu během synodického měsíce v procentech samotného Měsíce. Svislá čára je zvolená fáze, šedá čára je Měsíc sám.', tide: 'Výška hladiny během jednoho lunárního dne (24 h 50 min) na zvolené šířce, jen vliv Měsíce. Šedá čára je střední úroveň (SUM).' },
       caption: 'Elipsoid je zvětšen a Měsíc leží blíž, než odpovídá měřítku. Slunce je ve skutečnosti 400krát dál.',
       labels: {
         moon: 'Měsíc', sun: 'Slunce, velmi daleko', spring: 'skočný', neap: 'hluchý', between: 'přechodný', new: 'nov', full: 'úplněk', quarter: 'čtvrť',
@@ -497,6 +563,7 @@ export const cs = {
         mag: { label: 'Magnitudo' },
       },
       readouts: { shadow: 'Stínová zóna P-vln', energy: 'Energie proti magnitudu 5' },
+      plots: { hodo: 'Hodochrony modelu: čas příchodu P-vln (modře) a S-vln (žlutě) podle vzdálenosti od epicentra. Mezi křivkami P-vln je stínová zóna. Časy jsou jen modelové.' },
       caption: 'Dráhy paprsků jsou zjednodušený model. Kůra je kvůli čitelnosti několikanásobně silnější a vrstvy B a C jsou rozšířené.',
       labels: {
         crust: 'kůra',

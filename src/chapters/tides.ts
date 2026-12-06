@@ -24,6 +24,7 @@ const sunDir = new THREE.Vector3(1, 0, 0)
 const moonDir = new THREE.Vector3()
 const n = new THREE.Vector3()
 const RAD = Math.PI / 180
+const SYNODIC = 29.53 // days
 const LUNAR_DAY = 24 + 50 / 60 // hours between two upper culminations of the Moon
 
 /** latitude circle on the solid Earth: unit circle, scaled and lifted by update */
@@ -40,6 +41,18 @@ function setParallel(l: THREE.LineLoop, latDeg: number) {
 
 /** equatorial tide height at angle a (Moon at angle alpha from the Sun), in units of the Moon-only bulge */
 const height = (a: number, alpha: number) => P2(Math.cos(a - alpha)) + SUN_RATIO * P2(Math.cos(a))
+
+/** range of the equatorial water level relative to the Moon-only tide (range 1.5) for a Moon at phase angle alpha */
+function ampAt(alpha: number) {
+  let lo = Infinity
+  let hi = -Infinity
+  for (let k = 0; k < 72; k++) {
+    const h = height((k / 72) * 2 * Math.PI, alpha)
+    lo = Math.min(lo, h)
+    hi = Math.max(hi, h)
+  }
+  return (hi - lo) / 1.5
+}
 
 const mod: ChapterModule = {
   build(scene, camera, c) {
@@ -117,15 +130,7 @@ const mod: ChapterModule = {
     }
     pos.needsUpdate = true
 
-    // amplitude: range of the equatorial water level relative to the Moon-only tide (range 1.5)
-    let lo = Infinity
-    let hi = -Infinity
-    for (let k = 0; k < 72; k++) {
-      const h = height((k / 72) * 2 * Math.PI, alpha)
-      lo = Math.min(lo, h)
-      hi = Math.max(hi, h)
-    }
-    const amp = (hi - lo) / 1.5
+    const amp = ampAt(alpha)
     const c2 = Math.cos(2 * alpha)
     const L = t.chapters.tides.labels
     ctx.setReadout('amp', `${fmt(amp * 100)} ${t.units.percent}`)
@@ -164,6 +169,23 @@ const def: ChapterDef = {
   ],
   readouts: [{ id: 'amp', section: 2 }, { id: 'kind', section: 2 }, { id: 'crit', section: 4 }, { id: 'type', section: 4 }],
   plots: [
+    {
+      id: 'month',
+      section: 2,
+      draw: (p) => {
+        const L = t.chapters.tides.labels
+        const pts: [number, number][] = Array.from({ length: 60 }, (_, i) => [(i / 59) * SYNODIC, ampAt((i / 59) * 2 * Math.PI) * 100])
+        return plot({
+          x: [0, SYNODIC],
+          y: [0, 160],
+          series: [{ pts: [[0, 100], [SYNODIC, 100]], cls: 'c' }, { pts, cls: 'a' }],
+          xticks: [[0, L.new], [SYNODIC / 4, L.quarter], [SYNODIC / 2, L.full], [(3 * SYNODIC) / 4, L.quarter], [SYNODIC, L.new]],
+          yticks: [0, 50, 100, 150].map((v) => [v, `${v}`]),
+          mark: p.phase * SYNODIC,
+          ylab: t.units.percent,
+        })
+      },
+    },
     {
       id: 'tide',
       section: 4,

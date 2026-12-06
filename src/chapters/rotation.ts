@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { fmt, t } from '../i18n'
 import { COLORS, makeEarth } from './earth'
+import { plot } from '../ui/plot'
 import type { ChapterDef, ChapterModule, Ctx } from './types'
 
 const V_EQ = 465 // m/s, 2πR/T
@@ -101,5 +102,22 @@ const def: ChapterDef = {
     { section: 1, tex: 'I_Z\\,\\omega_Z = \\text{const}' },
   ],
   readouts: [{ id: 'speed', section: 0 }, { id: 'centr', section: 0 }],
+  plots: [
+    {
+      id: 'day',
+      section: 2,
+      // day length from fossil corals: Cambrian 21 h, Permian–Carboniferous 22.5–22.8 h, late Cretaceous 23.67 h; 24 h today
+      draw: () =>
+        plot({
+          x: [-500, 0],
+          y: [20, 25],
+          series: [{ pts: [[-500, 21], [-280, 22.65], [-70, 23.67], [0, 24]], cls: 'a' }],
+          xticks: [-500, -400, -300, -200, -100, 0].map((v) => [v, String(-v)]),
+          yticks: [21, 22, 23, 24].map((v) => [v, String(v)]),
+          xlab: t.units.mya,
+          ylab: t.units.hour,
+        }),
+    },
+  ],
 }
 export default def

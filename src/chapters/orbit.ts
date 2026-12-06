@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { fmt, locale, t } from '../i18n'
 import { COLORS, makeEarth } from './earth'
 import { plot } from '../ui/plot'
-import { I0, dailyInsolation, distanceFactor } from './insolation'
+import { I0, dailyInsolation, declination, distanceFactor } from './insolation'
 import type { ChapterDef, ChapterModule, Ctx } from './types'
 
 const EPS = (23.44 * Math.PI) / 180
@@ -153,6 +153,40 @@ const def: ChapterDef = {
   ],
   readouts: [{ id: 'decl', section: 2 }, { id: 'noon', section: 6 }, { id: 'insol', section: 6 }],
   plots: [
+    {
+      id: 'noon',
+      section: 6,
+      draw: (p) => {
+        const pts: [number, number][] = Array.from({ length: 74 }, (_, i) => {
+          const d = Math.min(365, 1 + i * 5)
+          return [d, Math.max(0, 90 - Math.abs(p.lat - declination(d) / DEG))]
+        })
+        const m = t.chapters.orbit.axes.month
+        return plot({
+          x: [1, 365],
+          y: [0, 90],
+          series: [{ pts, cls: 'b' }],
+          xticks: [1, 91, 182, 274].map((d, i) => [d, m[i]]),
+          yticks: [0, 30, 60, 90].map((v) => [v, `${v}°`]),
+          mark: p.day,
+        })
+      },
+    },
+    {
+      id: 'milan',
+      section: 8,
+      // schematic: the three periods only, phases chosen arbitrarily
+      draw: () => {
+        const wave = (period: number): [number, number][] => Array.from({ length: 211 }, (_, i) => [i, Math.cos((2 * Math.PI * i) / period)])
+        return plot({
+          x: [0, 210],
+          y: [-1.2, 1.2],
+          series: [{ pts: wave(100), cls: 'c' }, { pts: wave(21), cls: 'b' }, { pts: wave(41), cls: 'a' }],
+          xticks: [0, 50, 100, 150, 200].map((v) => [v, String(v)]),
+          xlab: t.units.kyr,
+        })
+      },
+    },
     {
       id: 'insol',
       section: 6,

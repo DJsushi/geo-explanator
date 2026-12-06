@@ -14,6 +14,7 @@ import { chapters } from './chapters'
 import { disposeScene } from './chapters/earth'
 import type { ChapterDef, ChapterText, Ctx, Label } from './chapters/types'
 import { makeControl } from './ui/controls'
+import { makeOverview, type Entry } from './ui/overview'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 
@@ -29,6 +30,8 @@ const params = new Map<string, Record<string, number>>()
 const readouts = new Map<string, HTMLElement>()
 const plotEls = new Map<string, HTMLElement>()
 const plotKey = new Map<string, string>()
+const entries: Entry[] = []
+const plain = (s: string) => s.replace(/\$[^$]*\$/g, ' ').replace(/\*\*/g, '')
 
 function buildText() {
   const main = $('text')
@@ -49,6 +52,8 @@ function buildText() {
     tx.sections.forEach((s, si) => {
       const sec = document.createElement('section')
       sec.dataset.chapter = c.key
+      sec.id = `s-${c.key}-${si}`
+      entries.push({ id: sec.id, chapter: c.key, heading: s.heading, text: plain(s.p.join(' ')) })
       if (si === 0) sec.innerHTML = `<h2>${rich(tx.title)}</h2>`
       sec.insertAdjacentHTML('beforeend', `<h3>${rich(s.heading)}</h3>`)
       const formulas = c.formulas.filter((f) => f.section === si)
@@ -250,6 +255,32 @@ document.addEventListener('visibilitychange', () => {
 
 buildText()
 buildNav()
+
+// overview + search dialog, opened from the nav button, "/" or Ctrl/Cmd+K
+const goTo = (id: string) => {
+  const el = document.getElementById(id)
+  if (!el) return
+  el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+  history.replaceState(null, '', '#' + id)
+  el.classList.remove('flash')
+  void el.offsetWidth
+  el.classList.add('flash')
+}
+const openOverview = makeOverview(chapters.map((c) => ({ key: c.key, title: textOf(c).title })), entries, t.overview, goTo)
+const findBtn = document.createElement('button')
+findBtn.className = 'find'
+findBtn.setAttribute('aria-label', t.overview.title)
+findBtn.innerHTML = `<span aria-hidden="true">⌕</span><span class="name">${t.overview.title}</span>`
+findBtn.addEventListener('click', openOverview)
+$('nav').prepend(findBtn)
+document.addEventListener('keydown', (e) => {
+  const typing = /^(input|textarea|select)$/i.test((e.target as HTMLElement).tagName)
+  if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+    e.preventDefault()
+    openOverview()
+  }
+})
+if (location.hash) requestAnimationFrame(() => goTo(location.hash.slice(1)))
 activate(chapters[0])
 setTarget(chapters[0])
 observe()

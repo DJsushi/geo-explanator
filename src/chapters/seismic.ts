@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { fmt, t } from '../i18n'
 import { COLORS, earthMaterial } from './earth'
 import { DT, FOCUS_Y, R_CMB, R_ICB, R_MOHO, shadowZone, traceRay, type Ray } from './rays'
+import { makeSurfaceWaves } from './surfaceWaves'
 import type { ChapterDef, ChapterModule, Ctx } from './types'
 
 const DEG = Math.PI / 180
@@ -18,6 +19,16 @@ let trails: { line: THREE.Line; ray: Ray; kind: 'p' | 's' }[] = []
 let tau = 0
 let tMax = 0
 let zone: [number, number] | null = null
+let focus: THREE.Mesh
+let layerLines: THREE.Group
+let layerLabels: HTMLElement[] = []
+let surf: ReturnType<typeof makeSurfaceWaves>
+
+// Bullen layers: depth boundaries in km (33, 400, 1000, 2900, 4980, 5120) drawn at r = 1 − d/6378, with the upper mantle widened
+const LAYER_R = [0.895, 0.843, 0.219]
+const LAYER_MID: [number, number][] = [[0.97, 100], [0.917, 110], [0.869, 119], [0.7, 128], [0.42, 165], [0.208, 70], [0.14, 150]]
+const LAYER_KEYS = ['la', 'lb', 'lc', 'ld', 'le', 'lf', 'lg']
+const pow10 = (x: number) => 10 ** x
 
 const takeoffs = Array.from({ length: N_RAYS }, (_, i) => ((i / (N_RAYS - 1)) * 2 - 1) * 86 * DEG)
 
@@ -139,9 +150,18 @@ const mod: ChapterModule = {
     face.add(sz)
 
     // focus
-    const focus = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), new THREE.MeshBasicMaterial({ color: COLORS.amber }))
+    focus = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), new THREE.MeshBasicMaterial({ color: COLORS.amber }))
     focus.position.set(0, FOCUS_Y, 0.01)
     face.add(focus)
+    const epi = new THREE.Mesh(new THREE.RingGeometry(0.02, 0.035, 24), new THREE.MeshBasicMaterial({ color: COLORS.amber, side: THREE.DoubleSide }))
+    epi.position.set(0, 1.005, 0.012)
+    face.add(epi)
+    surf = makeSurfaceWaves(face)
+
+    layerLines = new THREE.Group()
+    LAYER_R.forEach((r) => layerLines.add(circleLine(r, 0.55)))
+    layerLines.visible = false
+    face.add(layerLines)
 
     // labels pinned in face coordinates
     const pin = (text: string, u: number, v: number, cls = '') => {
@@ -151,7 +171,8 @@ const mod: ChapterModule = {
       ctx.label(text, o, cls)
     }
     const polar = (deg: number, r: number): [number, number] => [Math.sin(deg * DEG) * r, Math.cos(deg * DEG) * r]
-    pin(L.focus, 0.04, 1.1, 'accent')
+    pin(L.epicentre, 0, 1.1, 'accent')
+    pin(L.focus, 0, 0.915, 'accent mid sm')
     pin(L.crust, -1.07, 0.42, 'left')
     pin(L.mantle, -0.62, -0.5, 'mid')
     pin(L.outer, -0.28, -0.3, 'mid sm dark')
@@ -160,6 +181,16 @@ const mod: ChapterModule = {
     pin(L.gutenberg, 0, -0.6, 'mid sm')
     pin(L.shadow, ...polar(122, 1.14), 'accent sm')
     pin(L.s, ...polar(150, 1.2), 'sm')
+    layerLabels = LAYER_KEYS.map((k, i) => {
+      const [r, a] = LAYER_MID[i]
+      const pos = polar(-a, r)
+      const o = new THREE.Object3D()
+      o.position.set(pos[0], pos[1], 0.01)
+      face.add(o)
+      const lab = ctx.label(L[k as keyof typeof L], o, i >= 4 ? 'mid sm dark' : 'mid sm')
+      lab.el.style.visibility = 'hidden'
+      return lab.el
+    })
 
     // reduced motion: show the finished picture until the user presses the button
     tau = ctx.motion < 0.5 ? tMax : 0
@@ -180,11 +211,21 @@ const mod: ChapterModule = {
       tr.line.visible = tr.kind === 'p' ? showP : showS
       tr.line.geometry.setDrawRange(0, Math.min(K, tr.ray.end) + 1)
     }
+    const reach = Math.min(tau, tMax) / tMax
+    surf.update(reach * Math.PI * 0.8, !!ctx.params.surf)
+    const show = !!ctx.params.layers
+    layerLines.visible = show
+    layerLabels.forEach((el) => (el.style.visibility = show ? 'visible' : 'hidden'))
+    const M = ctx.params.mag
+    focus.scale.setScalar(0.55 + (M - 2) * 0.22)
+    const ratio = pow10(1.5 * (M - 5))
+    ctx.setReadout('energy', `${ratio >= 10 ? fmt(Math.round(ratio)) : fmt(ratio, ratio >= 1 ? 1 : 3)}×`)
     if (zone) ctx.setReadout('shadow', `${fmt(zone[0])}–${fmt(zone[1])} ${t.units.deg}`)
   },
 
   dispose() {
     trails = []
+    layerLabels = []
   },
 }
 
@@ -195,11 +236,17 @@ const def: ChapterDef = {
     { id: 'quake', kind: 'button', section: 1 },
     { id: 'showP', kind: 'toggle', section: 1, value: 1 },
     { id: 'showS', kind: 'toggle', section: 1, value: 1 },
+    { id: 'surf', kind: 'toggle', section: 2, value: 0 },
+    { id: 'layers', kind: 'toggle', section: 4, value: 0 },
+    { id: 'mag', kind: 'range', section: 8, min: 2, max: 9, step: 0.1, value: 5, format: (v) => fmt(v, 1) },
   ],
   formulas: [
+    { section: 0, tex: 'V\\,t \;\\ge\; r \;\\ge\; V\\,(t-\\delta T)' },
     { section: 1, tex: 'V_S \\approx (0{,}5\\text{–}0{,}6)\\,V_P' },
-    { section: 3, tex: '\\log E = 11{,}8 + 1{,}5\\,M' },
+    { section: 3, tex: 'R = \\varrho\\,V' },
+    { section: 8, tex: 'M = \\log a' },
+    { section: 8, tex: '\\log E = 11{,}8 + 1{,}5\\,M' },
   ],
-  readouts: [{ id: 'shadow', section: 1 }],
+  readouts: [{ id: 'shadow', section: 1 }, { id: 'energy', section: 8 }],
 }
 export default def

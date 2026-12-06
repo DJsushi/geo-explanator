@@ -310,32 +310,88 @@ export const cs = {
       title: 'Stavba Země a seismické vlny',
       sections: [
         {
-          heading: 'Co je pod nohama',
+          heading: 'Seismické vlny a jejich zákony',
           p: [
-            'O nitru Země víme z průchodu seismických vln. Bullenův model dělí Zemi na **kůru, plášť a jádro**. Hranice se poznají podle skoku v rychlosti vln.',
-            '**Mohorovičićova diskontinuita** odděluje kůru od pláště, rychlost vln tu vzroste o 0,5 až 1 km·s⁻¹. **Gutenbergova diskontinuita** odděluje plášť od jádra: rychlost P-vln náhle klesne a S-vlny mizí. Vnější jádro je tedy tekuté, vnitřní pevné. Tloušťka kůry je v modelu přehnaná.',
+            '**Seismologie** (seismos = otřes) studuje, jak elastické vlny procházejí tělesem Země. **Užitá seismika** zkoumá pohyby těchto vln a využívá je třeba při průzkumu. Vlny vznikají při zemětřesení nebo při odpalu nálože.',
+            'Vlna rozkmitá částici prostředí a ta předá pohyb sousedním částicím. Tak se vlnění šíří. Obvykle jde o krátký impuls o trvání $\\delta T$. V pozdním čase $t$ kmitají jen body, jejichž vzdálenost $r$ od zdroje leží mezi **čelem vlny** $r = Vt$ a **týlem vlny** $r = V(t-\\delta T)$.',
+            '**Hodochrona** je závislost času příchodu vlny na vzdálenosti od zdroje. **Zápis vlny** je časový průběh pohybu částic, **první nasazení** $t_0$ označuje příchod čela vlny. Profil vlny popisuje amplituda a vlnová délka.',
+            'Šíření se řídí třemi principy. **Huygens**: každý bod čela vlny je nový zdroj vlnění. **Fermat**: vlna jde po dráze s nejkratším časem, který nemusí být nejkratší geometrická dráha, vlna si vybírá nejrychlejší směr. **Superpozice**: vlny se šíří nezávisle a neovlivňují se, například po výbuchu dvou náloží TNT.',
           ],
         },
         {
           heading: 'Vlny P a S',
           p: [
-            'Zemětřesení vysílá dva druhy objemových vln. **P-vlny** (podélné) procházejí pevnými i tekutými látkami. **S-vlny** (příčné) jen pevnými a jsou zhruba dvakrát pomalejší: $V_S \\approx 0{,}5 \\text{ až } 0{,}6\\, V_P$.',
-            'Spusť zemětřesení. S-vlny se zastaví na vnějším jádru, P-vlny se na něm lámou. Na povrchu proto vznikne **stínová zóna**, kam přímé P-vlny nedorazí.',
+            'V neohraničeném prostředí existují dva druhy objemových vln. **P-vlny** (podélné) procházejí pevnými i tekutými látkami. **S-vlny** (příčné) procházejí jen pevnými a jsou o 50 až 60 % pomalejší: $V_S \\approx 0{,}5 \\text{ až } 0{,}6\\, V_P$. Příčné vlny se dělí na horizontální (SH) a vertikální (SV).',
+            'Rychlost vln závisí na elastických parametrech a na hustotě prostředí. Spusť zemětřesení. S-vlny se zastaví na vnějším jádru, P-vlny se na něm lámou. Na povrchu proto vznikne **stínová zóna**, kam přímé P-vlny nedorazí.',
+          ],
+        },
+        {
+          heading: 'Povrchové vlny',
+          p: [
+            'Mezi dvěma prostředími s různými vlastnostmi vznikají vlny hraniční. Je-li jedním z nich vzduch, jsou to **vlny povrchové**.',
+            '**Rayleighova vlna** rozkmitá částice po eliptické dráze v rovině šíření. **Loveova vlna** kmitá napříč směru šíření a vzniká tam, kde má vrchní vrstva větší hustotu než podloží.',
+            'Zapni povrchové vlny a spusť zemětřesení. Azurové body jsou Rayleighova vlna, červené Loveova.',
+          ],
+        },
+        {
+          heading: 'Co se děje na rozhraní',
+          p: [
+            'Na rozhraní dvou vrstev s různými rychlostmi a hustotami se vlna **odrazí**, **přemění** a **láme**. Odraz nastane, když se liší **vlnové odpory** (součin hustoty a rychlosti vln), a řídí se Snellovým zákonem. Při přeměně z dopadající P-vlny vznikne i S-vlna a naopak.',
+            'Větší část energie se neodráží, ale proniká do podloží (lom). Když rychlost roste plynule a prostředí není vrstevnaté, paprsek se spojitě zakřivuje: je to **refragovaná vlna**. V Zemi se proto paprsky ohýbají zpět k povrchu.',
+            'S rostoucí vzdáleností od zdroje energie ubývá ze tří příčin: čelo vlny se sféricky rozšiřuje (amplituda klesá), vlny se na rozhraních odrážejí a mění a nedokonalá pružnost přeměňuje část energie v teplo (absorpce).',
+            'Rychlost vln závisí na minerálním složení hornin (teplotě), na pórovitosti a výplni pórů. Čím víc je hornina narušená, tím je rychlost nižší.',
+          ],
+        },
+        {
+          heading: 'Co je pod nohama',
+          p: [
+            'O nitru Země víme z hodochron vln P a S, z nich se určí rychlost v jednotlivých částech Země. Australský fyzik **Bullen** z nich sestavil základní seismický model: **kůra, plášť a jádro**.',
+            '**Mohorovičićova diskontinuita** odděluje kůru od pláště, rychlost vln tu vzroste o 0,5 až 1 km·s⁻¹. **Gutenbergova diskontinuita** odděluje plášť od jádra: rychlost P-vln náhle klesne a S-vlny mizí. Vnější jádro je tedy tekuté, vnitřní pevné. Tloušťka kůry je v modelu přehnaná.',
+            'Bullen rozdělil Zemi na vrstvy A až G. **A** je kůra do 33 km. **B** svrchní plášť do 400 km, **C** střední plášť do 1000 km a **D** spodní plášť do 2900 km. **E** je vnější jádro do 4980 km, **F** přechodná zóna do 5120 km a **G** vnitřní jádro až do středu (6378 km). Plášť tvoří vrstvy B až D, jádro E až G. Zapni vrstvy a porovnej s modelem. Vrstvy B a C jsou v modelu rozšířené.',
+            '**Conradova diskontinuita** odděluje v kůře granitickou a čedičovou vrstvu. **Astenosféra** je vrstva se sníženou rychlostí vln, silná 100 až 150 km.',
           ],
         },
         {
           heading: 'Zemětřesení',
           p: [
-            'Vzniká, když napětí v kůře a svrchním plášti překročí pevnost hornin, nejčastěji ve smyku. Místo vzniku je **hypocentrum** (ohnisko), jeho kolmý průmět na povrch je **epicentrum**.',
-            'Podle původu je 90 % zemětřesení tektonických, 7 % sopečných a 3 % řítivých. Podle hloubky rozlišujeme mělká (do 60 km), středně hluboká (60 až 300 km) a hluboká (až 700 km), která jsou vázaná na subdukční zóny. Asi 80 % zemětřesení se odehrává kolem Tichého oceánu.',
+            'Konvekční proudy, izostatické síly a gravitace v kůře a svrchním plášti dlouho vytvářejí napětí. Když překročí pevnost horniny, nejčastěji ve smyku, mechanická energie se náhle uvolní: je to **zemětřesení**. Je to soubor krátkých pohybů při změně napětí v horninách.',
+            '**Ohnisko** je prostor konečných rozměrů, kde zemětřesení vzniká. Jeho těžiště je **hypocentrum**, kolmý průmět na povrch je **epicentrum**. **Hloubka ohniska** je vzdálenost mezi nimi. **Epicentrální vzdálenost** je vzdálenost epicentra od místa pozorování. **Epicentrální čas** je okamžik, kdy se otřes projeví v epicentru, **hypocentrální čas** okamžik vzniku v ohnisku. Okolí epicentra nejvíc postižené otřesem je **pleistoseistní oblast**.',
+            'Podle původu je 90 % zemětřesení tektonických (smykový pohyb ker, svislé posuny do 12 m, vodorovné do 9 m, katastrofální). Sopečných je 7 % (hypocentrum do 10 km, malá intenzita, **zemětřesné roje**: sled otřesů o stejné síle bez hlavního). Řítivých je 3 % (propad stropů podzemních prostor, mělké a místní, ale mohou škodit).',
+            'Podle hloubky rozlišujeme mělká (do 60 km, všechny druhy), středně hluboká (60 až 300 km, svrchní plášť, endogenní děje v subdukčních zónách) a hluboká (až 700 km, subdukční zóny). Asi 80 % hlubokých zemětřesení je v pacifické oblasti.',
           ],
         },
         {
-          heading: 'Jak se měří',
+          heading: 'Tsunami',
           p: [
-            'Intenzitu hodnotí makroseismické stupnice podle účinků na budovy a krajinu: dvanáctistupňové MCS, MSK-64 a evropská EMS-98. Velikost zdroje měří **magnitudo**, $M = \\log a$.',
-            'Uvolněná energie roste podle vztahu níže, o jeden stupeň magnituda je to asi 32krát více. Richterova stupnice (1935) má horní limit, proto se dnes používá momentová stupnice (1979).',
-            'Podmořské zemětřesení může vyvolat tsunami: na moři měří do 1 m a běží až 1000 km·h⁻¹, u pobřeží se zpomalí a vyroste. Tóhoku 11. 3. 2011 mělo magnitudo 9,0.',
+            'Podmořské zemětřesení může vyvolat vlnu **tsunami**. Příčinou bývá i sopečná činnost, sesuvy, řícení břehů nebo skluzy sedimentů.',
+            'Vlnová délka je 150 až 300 km, na volném moři měří vlna do 1 m a běží až 1000 km·h⁻¹. U pobřeží klesá hloubka a pobřeží se často zužuje, voda se nemá kam rozpínat, a proto vlna roste do výšky.',
+            'Příklady: souostroví Samoa 30. 9. 2009 (magnitudo 8,3) a Tóhoku v Japonsku 11. 3. 2011 (magnitudo 9,0).',
+          ],
+        },
+        {
+          heading: 'Intenzita a účinky',
+          p: [
+            'Účinky se dělí na **makroseismické** a **mikroseismické**. Makroseismické vidíme: praskliny, sesuvy, posuny bloků, změny řečišť, zvuky i škody na budovách. Od pleistoseistní oblasti intenzita na všechny strany klesá.',
+            'Intenzitu hodnotí stupnice podle účinků. Mezinárodní je dvanáctistupňová **MCS** (Mercalli–Cancani–Sieberg). Další jsou dvanáctistupňová **MSK-64** (Medveděv–Sponheuer–Kárník) a **EMS-98** (evropská makroseismická stupnice).',
+            'Na mapách se spojují místa se stejným projevem: **izoseisty** (stejná intenzita), **izobaby** (stejné škody) a **izokusty** (stejný zvukový doprovod).',
+          ],
+        },
+        {
+          heading: 'Magnitudo a energie',
+          p: [
+            '**Magnitudo** $M$ je dekadický logaritmus amplitudy $a$ v mikrometrech, zaznamenané standardním Woodovým–Andersonovým krátkoperiodickým seismografem ve vzdálenosti 100 km od epicentra.',
+            'Energie roste podle druhého vztahu, o jeden stupeň magnituda asi 32krát. Posuň jezdec a sleduj, kolikrát je energie větší než u magnituda 5.',
+            '**Richterova stupnice** (1935, Richter a Gutenberg) vychází ze středního zemětřesení v jižní Kalifornii, asi 5. Má horní limit, velká zemětřesení mají kolem 7. Je silně zkreslená, když je epicentrum dál než 600 km.',
+            '**Momentová stupnice** (1979, Hanks a Kanamori) je logaritmická a opravuje Richterovu. U středních zemětřesení dává stejné hodnoty, nemá horní limit a zkresluje jen nízké stupně pod 3.',
+          ],
+        },
+        {
+          heading: 'Seismografy a rozložení zemětřesení',
+          p: [
+            'Mikroseismické účinky měří **seismografy** na principu setrvačné hmoty. Zaznamenávají pohyb ve směru sever–jih, východ–západ a svislý. Jeden přístroj měří zpravidla jen jeden z nich.',
+            'Podle počtu otřesů jsou oblasti **seismické** (hodně), **peneseismické** (málo) a **aseismické** (prakticky žádné). Prognóza zemětřesení (seismické rajónování) dělá mapy rizika. Užitá seismika využívá i nálože v moři, například k poznání stavby dna.',
+            'Zemětřesení leží na rozhraních litosférických desek: **cirkumpacifický pás** má 80 %, **mediteránní pás** (zlomy, vulkanismus, třeba Itálie) a střední oceánské hřbety s aktivními hlubinnými zlomy.',
+            'Povrch se navíc stále slabě hýbe: **seismický neklid** s periodami 0,1 až 10 000 s. Kmity s frekvencí nad 1 Hz způsobuje lidská činnost (doprava, průmysl), kmity s periodou 3 až 9 s oceánské mikroseismy.',
           ],
         },
       ],
@@ -343,9 +399,12 @@ export const cs = {
         quake: { label: 'Spustit zemětřesení' },
         showP: { label: 'Vlny P' },
         showS: { label: 'Vlny S' },
+        surf: { label: 'Povrchové vlny' },
+        layers: { label: 'Bullenovy vrstvy A–G' },
+        mag: { label: 'Magnitudo' },
       },
-      readouts: { shadow: 'Stínová zóna P-vln' },
-      caption: 'Dráhy paprsků jsou zjednodušený model. Kůra je kvůli čitelnosti několikanásobně silnější.',
+      readouts: { shadow: 'Stínová zóna P-vln', energy: 'Energie proti magnitudu 5' },
+      caption: 'Dráhy paprsků jsou zjednodušený model. Kůra je kvůli čitelnosti několikanásobně silnější a vrstvy B a C jsou rozšířené.',
       labels: {
         crust: 'kůra',
         mantle: 'plášť',
@@ -353,9 +412,11 @@ export const cs = {
         inner: 'vnitřní jádro',
         moho: 'Moho',
         gutenberg: 'Gutenberg',
+        epicentre: 'epicentrum',
         focus: 'hypocentrum',
         shadow: 'stínová zóna',
         s: 'S-vlny sem nedorazí',
+        la: 'A', lb: 'B', lc: 'C', ld: 'D', le: 'E', lf: 'F', lg: 'G',
       },
     },
   },

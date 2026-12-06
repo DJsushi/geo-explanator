@@ -563,7 +563,7 @@ export const cs = {
         mag: { label: 'Magnitudo' },
       },
       readouts: { shadow: 'Stínová zóna P-vln', energy: 'Energie proti magnitudu 5' },
-      plots: { hodo: 'Hodochrony modelu: čas příchodu P-vln (modře) a S-vln (žlutě) podle vzdálenosti od epicentra. Mezi křivkami P-vln je stínová zóna. Časy jsou jen modelové.' },
+      plots: { hodo: 'Hodochrony modelu: čas příchodu P-vln (azurově) a S-vln (žlutě) podle vzdálenosti od epicentra. Mezi křivkami P-vln je stínová zóna. Časy jsou jen modelové.' },
       caption: 'Dráhy paprsků jsou zjednodušený model. Kůra je kvůli čitelnosti několikanásobně silnější a vrstvy B a C jsou rozšířené.',
       labels: {
         crust: 'kůra',

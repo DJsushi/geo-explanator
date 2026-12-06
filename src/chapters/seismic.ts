@@ -241,7 +241,7 @@ const def: ChapterDef = {
     { id: 'mag', kind: 'range', section: 8, min: 2, max: 9, step: 0.1, value: 5, format: (v) => fmt(v, 1) },
   ],
   formulas: [
-    { section: 0, tex: 'V\\,t \;\\ge\; r \;\\ge\; V\\,(t-\\delta T)' },
+    { section: 0, tex: 'V\\,t \\;\\ge\\; r \\;\\ge\\; V\\,(t-\\delta T)' },
     { section: 1, tex: 'V_S \\approx (0{,}5\\text{–}0{,}6)\\,V_P' },
     { section: 3, tex: 'R = \\varrho\\,V' },
     { section: 8, tex: 'M = \\log a' },

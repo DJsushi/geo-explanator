@@ -1,5 +1,6 @@
 import * as THREE from 'three'
-import { t } from '../i18n'
+import { fmt, t } from '../i18n'
+import { plot } from '../ui/plot'
 import { COLORS } from './earth'
 import type { ChapterDef, ChapterModule, Ctx, Label } from './types'
 
@@ -121,6 +122,9 @@ const mod: ChapterModule = {
       trace.geometry.setDrawRange(0, nTrace)
     }
     const L = t.chapters.coriolis.labels
+    const s = Math.sin(ctx.params.lat * (Math.PI / 180))
+    ctx.setReadout('foucault', `${fmt(15 * s, 1)} ${t.units.degph}`)
+    ctx.setReadout('share', `${fmt(100 * s)} ${t.units.percent}`)
     ctx.setReadout('dir', ctx.params.rotate && !waiting ? (dir > 0 ? L.right : L.left) : L.none)
   },
 
@@ -134,11 +138,33 @@ const def: ChapterDef = {
     { id: 'rotate', kind: 'toggle', section: 0, value: 1 },
     { id: 'south', kind: 'toggle', section: 0, value: 0 },
     { id: 'launch', kind: 'button', section: 0 },
+    { id: 'lat', kind: 'range', section: 3, min: 0, max: 90, step: 1, value: 50, format: (v) => `${fmt(v)}${t.units.deg}` },
   ],
   formulas: [
     { section: 0, tex: 'a_C = 2\\,v\\,\\omega' },
-    { section: 1, tex: 'F_C = 2\\,m\\,\\omega_Z\\,v\\,\\sin\\varphi' },
+    { section: 1, tex: 'a_C = 2\\,v\\,\\omega\\,\\sin\\alpha' },
+    { section: 2, tex: '\\omega_1 = \\omega_Z \\sin\\varphi, \\qquad \\omega_2 = \\omega_Z \\cos\\varphi' },
+    { section: 2, tex: 'F_C = 2\\,m\\,\\omega_Z\\,v\\,\\sin\\varphi' },
+    { section: 3, tex: '\\varphi_A = 15^\\circ \\cdot \\sin\\varphi \\;\\text{/ h}' },
   ],
-  readouts: [{ id: 'dir', section: 0 }],
+  readouts: [{ id: 'dir', section: 0 }, { id: 'foucault', section: 3 }, { id: 'share', section: 3 }],
+  plots: [
+    {
+      id: 'omega',
+      section: 3,
+      draw: (p) => {
+        const curve = (f: (a: number) => number): [number, number][] => Array.from({ length: 46 }, (_, i) => [i * 2, f(i * 2 * (Math.PI / 180))])
+        return plot({
+          x: [0, 90],
+          y: [0, 1],
+          series: [{ pts: curve(Math.sin), cls: 'a' }, { pts: curve(Math.cos), cls: 'b' }],
+          xticks: [0, 30, 60, 90].map((v) => [v, `${v}°`]),
+          yticks: [0, 0.5, 1].map((v) => [v, fmt(v, 1)]),
+          mark: p.lat,
+          ylab: t.chapters.coriolis.axes.y,
+        })
+      },
+    },
+  ],
 }
 export default def

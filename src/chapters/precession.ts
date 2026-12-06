@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { fmt, t } from '../i18n'
 import { COLORS, makeEarth } from './earth'
+import { plot } from '../ui/plot'
 import type { ChapterDef, ChapterModule, Ctx } from './types'
 
 const DEG = Math.PI / 180
@@ -25,6 +26,9 @@ let ctx: Ctx
 let earth: ReturnType<typeof makeEarth>
 let axisLine: THREE.Line
 let tip: THREE.Mesh
+let vernal: THREE.Mesh
+let equinoxLine: THREE.Line
+const R_ECL = 3.2
 let psi = 0
 const UP = new THREE.Vector3(0, 1, 0)
 const starDirs = STARS.map((s) => dirOf(EPS, azOf(s.t0)))
@@ -79,6 +83,12 @@ const mod: ChapterModule = {
     tip = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), new THREE.MeshBasicMaterial({ color: COLORS.amber }))
     scene.add(axisLine, tip)
 
+    // vernal point on the ecliptic and the line of equinoxes (equator ∩ ecliptic); both turn with the pole
+    vernal = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 12), new THREE.MeshBasicMaterial({ color: COLORS.cool }))
+    equinoxLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-R_ECL, 0, 0), new THREE.Vector3(R_ECL, 0, 0)]), new THREE.LineBasicMaterial({ color: COLORS.cool, transparent: true, opacity: 0.45 }))
+    scene.add(vernal, equinoxLine)
+    ctx.label(L.vernal, vernal, 'cool sm').offset = new THREE.Vector3(0, 0.22, 0)
+
     // the three pole stars
     STARS.forEach((s, i) => {
       const m = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff6dd }))
@@ -86,7 +96,7 @@ const mod: ChapterModule = {
       scene.add(m)
       ctx.label(L[s.key], m, 'accent', new THREE.Vector3()).offset = new THREE.Vector3(0, 0.1, 0)
     })
-    ctx.label(L.ecliptic, new THREE.Vector3(3.25, 0, 0), 'sm')
+    ctx.label(L.ecliptic, new THREE.Vector3(0, 0, 3.3), 'sm mid')
     ctx.label(L.path, dirOf(EPS, 2.4).multiplyScalar(RS), 'cool sm')
   },
 
@@ -104,6 +114,9 @@ const mod: ChapterModule = {
     earth.group.quaternion.setFromUnitVectors(UP, a)
     axisLine.quaternion.setFromUnitVectors(UP, a)
     tip.position.copy(a).multiplyScalar(RS)
+    const az0 = azOf(years)
+    vernal.position.set(Math.sin(az0), 0, -Math.cos(az0)).multiplyScalar(R_ECL)
+    equinoxLine.rotation.y = Math.PI / 2 - az0 // the unit line along x turned to the node direction
 
     // which star is the pole near? (nutation ignored)
     const pole = dirOf(EPS, azOf(years))
@@ -115,6 +128,7 @@ const mod: ChapterModule = {
     })
     const L = t.chapters.precession.labels as Record<string, string>
     ctx.setReadout('year', String(NOW + years))
+    ctx.setReadout('vernal', `${fmt((360 * years) / PERIOD)}${t.units.deg}`)
     ctx.setReadout('star', bestAng < 7 ? `${L[STARS[best].key + 'Dat']}, ${fmt(bestAng, 1)}${t.units.deg}` : L.none)
   },
 
@@ -131,6 +145,36 @@ const def: ChapterDef = {
     { id: 'nutation', kind: 'toggle', section: 1, value: 0 },
   ],
   formulas: [],
-  readouts: [{ id: 'year', section: 0 }, { id: 'star', section: 0 }],
+  readouts: [{ id: 'year', section: 0 }, { id: 'star', section: 0 }, { id: 'vernal', section: 0 }],
+  plots: [
+    {
+      id: 'wobble',
+      section: 3,
+      draw: () => {
+        // Chandler (14 months) and annual (12 months) circular components beat with a period of about 7 years
+        const pts: [number, number][] = Array.from({ length: 421 }, (_, i) => {
+          const yr = (i / 420) * 7
+          const c = (2 * Math.PI * yr) / (14 / 12)
+          const e = 2 * Math.PI * yr
+          return [Math.cos(c) + 0.6 * Math.cos(e), Math.sin(c) + 0.6 * Math.sin(e)]
+        })
+        return plot({ x: [-4, 4], y: [-1.7, 1.7], series: [{ pts, cls: 'a' }], xticks: [] })
+      },
+    },
+    {
+      id: 'force',
+      section: 4,
+      draw: () => {
+        const pts: [number, number][] = Array.from({ length: 46 }, (_, i) => [i * 2, Math.sin(2 * i * 2 * DEG)])
+        return plot({
+          x: [0, 90],
+          y: [0, 1],
+          series: [{ pts, cls: 'b' }],
+          xticks: [0, 30, 45, 60, 90].map((v) => [v, `${v}°`]),
+          yticks: [0, 1].map((v) => [v, String(v)]),
+        })
+      },
+    },
+  ],
 }
 export default def

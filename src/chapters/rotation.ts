@@ -4,6 +4,8 @@ import { COLORS, makeEarth } from './earth'
 import type { ChapterDef, ChapterModule, Ctx } from './types'
 
 const V_EQ = 465 // m/s, 2πR/T
+const A_EQ = 0.0339 // m/s², ω²R at the equator
+const FLAT = 0.86 // exaggerated polar flattening (axis ratio)
 
 let ctx: Ctx
 let earth: ReturnType<typeof makeEarth>
@@ -11,6 +13,7 @@ let arrow: THREE.ArrowHelper
 let ring: THREE.LineLoop
 let dot: THREE.Mesh
 let marker: THREE.Group
+let flat = 1
 
 const mod: ChapterModule = {
   build(scene, camera, c) {
@@ -60,12 +63,14 @@ const mod: ChapterModule = {
     const spin = ctx.params.spin ? 1 : 0
     earth.body.rotation.y += spin * ctx.motion * dt * ((Math.PI * 2) / 16)
 
+    flat += ((ctx.params.oblate ? FLAT : 1) - flat) * Math.min(1, dt * 5)
+    earth.group.scale.y = flat
     const phi = (ctx.params.lat * Math.PI) / 180
     const c = Math.cos(phi)
-    const p = new THREE.Vector3(c, Math.sin(phi), 0) // lon 0 of the body
+    const p = new THREE.Vector3(c, Math.sin(phi) * flat, 0) // lon 0 of the body
     dot.position.copy(p).multiplyScalar(1.01)
     ring.scale.set(c, 1, c)
-    ring.position.y = Math.sin(phi)
+    ring.position.y = Math.sin(phi) * flat
     ring.visible = c > 0.02
 
     // eastward tangent for a +y rotation: (z, 0, -x)
@@ -77,6 +82,7 @@ const mod: ChapterModule = {
       arrow.setLength(len, Math.min(0.16, len * 0.45), 0.08)
     }
     ctx.setReadout('speed', `${fmt(V_EQ * c)} ${t.units.speed}`)
+    ctx.setReadout('centr', `${fmt(A_EQ * c, 4)} ${t.units.acc}`)
   },
 
   dispose() {},
@@ -88,8 +94,12 @@ const def: ChapterDef = {
   controls: [
     { id: 'lat', kind: 'range', section: 0, min: 0, max: 90, step: 1, value: 50, format: (v) => `${fmt(v)}${t.units.deg}` },
     { id: 'spin', kind: 'toggle', section: 0, value: 1 },
+    { id: 'oblate', kind: 'toggle', section: 5, value: 0 },
   ],
-  formulas: [{ section: 0, tex: 'v = \\frac{2\\pi R_Z \\cos\\varphi}{T} \\approx 465\\,\\cos\\varphi \\;\\mathrm{m\\,s^{-1}}' }],
-  readouts: [{ id: 'speed', section: 0 }],
+  formulas: [
+    { section: 0, tex: 'v = \\frac{2\\pi R_Z \\cos\\varphi}{T} \\approx 465\\,\\cos\\varphi \\;\\mathrm{m\\,s^{-1}}' },
+    { section: 1, tex: 'I_Z\\,\\omega_Z = \\text{const}' },
+  ],
+  readouts: [{ id: 'speed', section: 0 }, { id: 'centr', section: 0 }],
 }
 export default def

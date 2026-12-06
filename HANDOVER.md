@@ -61,53 +61,21 @@ to run it and take screenshots.
   disposed with the scene.
 - Stale `tsc`/LSP diagnostics showed up several times after edits. Trust `npx tsc --noEmit` and `npm run build`.
 
-## Next task: add more of the notes, skip the niche
+## Content expansion (done)
 
-The user's last instruction: "don't condense as much, add more stuff, but skip stuff that is too niche, keep only the
-most important stuff. Also check the diagrams." The diagrams were rendered with
-`pdftoppm -r 70 -png podklady.pdf <dir>/p` and **pages 2, 4, 5, 6, 7, 8, 10, 12, 14, 15, 16 and 18 were viewed**. The
-other figure pages were **not** yet viewed: 9, 11, 13, 17 and 19-29. Of these, look mainly at 19-20 (tides) and
-22-26 (seismology). Use `pdftotext -layout -f N -l N podklady.pdf -` for the text of one page.
+All five planned chapters now carry most of the notes' material (pages 1-29 viewed). New in code:
+- `src/ui/plot.ts` + `ChapterDef.plots`: small SVG line plots under a section, redrawn when a chapter control changes.
+  Captions are in `cs.ts` under `plots`. Used for: annual insolation (orbit), tide curve for a lunar day (tides),
+  ω₁/ω₂ by latitude (coriolis), pole wobble and pole force (precession).
+- `src/chapters/insolation.ts` (daily extraterrestrial insolation), `surfaceWaves.ts` (Rayleigh/Love markers).
+- tides: Moon declination and observer latitude controls, 61.5° critical parallels; seismic: Bullen A-G layers toggle,
+  surface-wave toggle, magnitude/energy slider; rotation: exaggerated flattening toggle; precession: vernal point.
+- Section indexes of controls/formulas/readouts were renumbered in every chapter .ts; check them if you insert sections.
+- Dev server on NixOS binds `localhost` (not 127.0.0.1); use `URL=http://localhost:5173/` for shot.py.
 
-What the viewed diagrams contain (mostly standard textbook figures by Mietelski, Vanýska and others):
-- p2: vector interpretation of Coriolis acceleration on a disc; decomposition of $\omega_Z$ into $\omega_Z\sin\varphi$
-  and $\omega_Z\cos\varphi$ at two latitudes on a sphere.
-- p4: seasonal and long-term changes of the length of day (graphs).
-- p5: tectonic pole-flattening figure; p6: annual parallax and aberration geometry (a moving-car analogy).
-- p7: axis tilt 23.5° / 66.5° to the ecliptic; the four seasonal Earth positions with day/night.
-- p8: the solstice and equinox noon-ray diagrams with latitude angles.
-- p10: insolation geometry and table 13.5 (extraterrestrial insolation by latitude).
-- p12: graphs of equivalent latitudes for 65° N over 1 Myr (glacials Donau/Günz/Mindel/Riss/Würm).
-- p14-16: precession force diagram, shift of the vernal point, pole-force diagram.
-- p18: tidal gravity vectors (Earth-Moon barycentre, forces at points Z, S, N), tide-curve elements
-  (SUM, 0H, B1/B2, C1/C2, D1/D2) and the lunar-day tidal ellipsoid mechanism.
-
-Content that is **still missing** and worth adding (keep it compact; the existing text is deliberately short):
-- Ch. 1-2: the Coriolis vector derivation and the $\omega_1,\omega_2$ decomposition (one paragraph and a formula);
-  day and night, the tidal wave and the Earth's shape as consequences of rotation; the Foucault pendulum rate.
-- Ch. 3: ecliptic and zodiac, Kepler laws (name them in one line), sidereal vs tropical year, the insolation
-  formula and the annual insolation regime (equator: two maxima; pole at the summer solstice +36 %), the climate
-  belts, the Milanković Π cycle (0°/90°/180°/270°), the glacials Günz-Mindel-Riss-Würm.
-- Ch. 4: the vernal-point shift and its consequences, pole motion (Chandler 14 months, Euler 12 months), pole force.
-- Ch. 5 (largest gap): barycentre of Earth-Moon and the Sun tidal formula $\gamma_S$, tide terms (high/low water,
-  SUM, 0H, tidal interval), the lunar day 24 h 50 min, the tide inequalities (Moon orbit tilt 5°9′, declination
-  28°36′, the 61.5° rule, half-monthly 14.8 d, parallactic about 40 %), the tide types in more detail
-  (mixed irregular), port time, bores (Elbe 150 km, Amazon pororoca), the Bay of Fundy, storm surge, crust tides,
-  atmosphere tides, the tidal slowdown of rotation (about 25 s per 50 years), libration.
-- Ch. 6: elastic wave basics (wavefront, hodochrone, Huygens/Fermat/superposition), surface waves
-  (Rayleigh, Love), reflection/refraction/conversion with Snell's law, why wave energy decays, Bullen layers A-G,
-  Conrad discontinuity and asthenosphere (100-150 km), epicentral and hypocentral time, pleistoseist area, swarms,
-  the MCS scale and isoseist maps, how a seismograph works, Richter vs moment scale details, seismic zones
-  (circum-Pacific 80 %, Mediterranean, mid-ocean ridges), seismic noise.
-- Skip as too niche: the history of solar-constant values, Greenwich latitude data, meteor counts, port-time numbers
-  for single ports, the Hull/Hamburg values, the Bangladesh death toll, individual coral counts, the pole-force
-  drift angles, and similar.
-
-Constraints when adding text: keep sentences short and in the user's own-words Czech style. Add paragraphs to the
-existing `sections` or append new sections; keep control and formula section indexes in the chapter files correct
-if you insert a section before one that has a control. Two figures in the notes differ from textbooks (lunisolar
-precession Sun 60 % / Moon 40 %; Polaris closest in 2013 versus the usual about 2100); the site follows the notes
-and the user was told so. Check every new Czech paragraph and every number against the PDF text.
+Notes' own errors, not copied: semidiurnal period (notes 12 h 50 min, but lunar day 24 h 50 min gives 12 h 25 min);
+"hluboká až 700 m" is 700 km; tidal gravity "1,3·10⁶" taken as 10⁻⁶; Conrad "18 km" and the Hamburg/Hull port times,
+Greenwich latitudes, solar-constant history, Bangladesh toll, meteors-only-one-line were skipped.
 
 ## Done before this handover
 

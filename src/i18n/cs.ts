@@ -21,6 +21,8 @@ export const cs = {
     deg: '°',
     irr: 'W·m⁻²',
     hour: 'h',
+    acc: 'm·s⁻²',
+    degph: '°/h',
   },
   ui: { on: 'zapnuto', off: 'vypnuto' },
   chapters: {
@@ -32,38 +34,56 @@ export const cs = {
           heading: 'Obvodová rychlost',
           p: [
             'Země se otáčí od západu k východu, při pohledu ze severního pólu tedy proti směru hodinových ručiček. Jedno otočení vůči hvězdám trvá **siderický den: 23 h 56 min 4,1 s**.',
-            'Úhlová rychlost $\\omega = 2\\pi / T$ je pro všechny body povrchu stejná. Obvodová rychlost se ale mění se zeměpisnou šířkou: největší je na rovníku (465 m·s⁻¹), na pólech je nulová.',
-            'Posuň bod po poledníku a sleduj šipku. Na 50° s. š. dostaneš 299 m·s⁻¹. Stejně se mění i odstředivé zrychlení: nejvyšší je na rovníku, na pólech nulové.',
+            'Úhlová rychlost $\\omega_Z = 2\\pi / T$ je pro všechny body povrchu stejná. Obvodová rychlost se ale mění se zeměpisnou šířkou: největší je na rovníku (465 m·s⁻¹), na pólech je nulová.',
+            'Posuň bod po poledníku a sleduj šipku. Na 50° s. š. dostaneš 299 m·s⁻¹. Stejně se mění i odstředivé zrychlení, které rotace uděluje každému bodu: nejvyšší je na rovníku, na pólech nulové.',
           ],
         },
         {
           heading: 'Osa drží směr',
           p: [
             'Platí zákon zachování momentu hybnosti: součin úhlové rychlosti $\\omega_Z$ a momentu setrvačnosti $I_Z$ nezmění žádná vnitřní síla. Osa rotace proto zůstává v prostoru rovnoběžná sama se sebou.',
-            'Změnit ho mohou jen vnější síly nebo **přerozdělení hmoty**, třeba v ledovcích a oceánech. Pak se těleso pootočí vůči ose a body na povrchu změní zeměpisné souřadnice.',
+            'Největší změny $I_Z$ způsobuje **přerozdělení hmoty** v krajinné sféře, třeba v ledovcích a oceánech. Rychlost rotace nebo orientaci osy mohou měnit jen vnější síly, případně deformace tělesa.',
+            'Vnitřní síly orientaci osy v prostoru nezmění. Při přerozdělení hmot ale pootočí těleso vůči ose, takže body na povrchu změní zeměpisné souřadnice. Tak vnitřní a vnější síly vyvolávají různé geografické jevy a mohou posunout i polohu pólů.',
           ],
         },
         {
           heading: 'Rotace není rovnoměrná',
           p: [
-            'Dlouhodobě se Země zpomaluje: den se za století prodlouží o 0,001 až 0,002 s. Zjistilo se to z přírůstků fosilních korálů. V kambriu měl den asi 21 h a rok 415 dní, na konci křídy 23,67 h a 370,3 dne.',
-            'K tomu přicházejí nepravidelné skoky (nejčastěji 0,0034 s, způsobené pohyby desek nebo skalními říceními) a sezónní kolísání: roční o 0,022 s, půlroční o 0,010 s.',
+            'Změny rotace dělíme na dlouhodobé (sekulární), nepravidelné (skoky) a sezónní (periodické).',
+            '**Dlouhodobě** se Země zpomaluje: den se za století prodlouží o 0,001 až 0,002 s. Zjistilo se to z přírůstků fosilních korálů. V kambriu (před 500 miliony let) měl den asi 21 h a rok 415 dní. V permu a karbonu (před 280 miliony let) 22,5 až 22,8 h a 385 až 390 dní. Na konci křídy (před 70 miliony let) 23,67 h a 370,3 dne.',
+            '**Nepravidelné skoky** (nejčastěji 0,0034 s) souvisejí s pohyby litosférických desek a s řícením skal, které rotaci zpomalí nebo zrychlí.',
+            '**Sezónní** kolísání má roční periodu (amplituda 0,022 s, tlakové útvary) a půlroční (0,010 s, kvůli eliptické dráze Země). Měsíc přidává periody 13,8 a 27,6 dne, ale s amplitudou pod 0,001 s. Dlouhoperiodická složka 18,66 roku má amplitudu 0,15 s a způsobují ji hlavně Jupiter a Měsíc.',
           ],
         },
         {
           heading: 'Důkazy rotace',
           p: [
-            'Nepřímé: kdyby se nebeská sféra otočila za 24 h kolem nehybné Země, musela by mít vzdálená tělesa nepředstavitelné rychlosti a všechna by měla shodnou oběžnou dobu.',
-            'Přímé: Coriolisova síla a Foucaultovo kyvadlo (další kapitola) a odchylka volně padajících těles k východu, která na rovníku nevzniká.',
+            'Nepřímé důkazy plynou ze zdánlivého otáčení nebeské sféry. Kdyby se vzdálená tělesa otočila kolem Země za 24 h, musela by mít nepředstavitelné rychlosti. Je také velmi nepravděpodobné, že by různě vzdálená tělesa měla přesně stejnou oběžnou dobu. A všechna pozorovatelná vesmírná tělesa se otáčejí.',
+            'Přímé důkazy: **Coriolisova síla** a **Foucaultovo kyvadlo** (další kapitola) a **odchylka volně padajících těles** k východu, která na rovníku nevzniká.',
+          ],
+        },
+        {
+          heading: 'Důsledky rotace',
+          p: [
+            'Rotace způsobuje **vychylování pohybujících se objektů** (Coriolisova síla), **střídání dne a noci** s denním rytmem dějů a denním chodem meteorologických prvků, **pohyb slapové vlny** a **zdánlivý pohyb nebeské sféry**.',
+            'Zmenšuje také **polární zploštění Země**, tedy tvar planety.',
+          ],
+        },
+        {
+          heading: 'Tvar Země',
+          p: [
+            'Země není koule, ale **rotační elipsoid**. Rotace vytváří odstředivou sílu, ta je největší na rovníku a zde se hmota hromadí. Rovníkové přebytky hmoty dávají dvojice sil, na kterých stojí precese (další kapitoly).',
+            'Polární zploštění se dlouhodobě zmenšuje. Litosférické desky se kvůli tomu posouvají směrem k rovníku (pólová síla, viz precese). Zapni zvětšené zploštění a sleduj, jak se bod na povrchu drží tvaru.',
           ],
         },
       ],
       controls: {
         lat: { label: 'Zeměpisná šířka', unit: '°' },
         spin: { label: 'Rotace Země' },
+        oblate: { label: 'Zvětšené zploštění' },
       },
-      readouts: { speed: 'Obvodová rychlost' },
-      caption: 'Rotace je zrychlena. Délka šipky odpovídá rychlosti bodu, ne uražené dráze.',
+      readouts: { speed: 'Obvodová rychlost', centr: 'Odstředivé zrychlení' },
+      caption: 'Rotace je zrychlena. Délka šipky odpovídá rychlosti bodu, ne uražené dráze. Zploštění je zvětšeno, ve skutečnosti je mnohem menší.',
       labels: { pole: 'severní pól', equator: 'rovník', point: 'bod' },
     },
     coriolis: {
@@ -73,22 +93,37 @@ export const cs = {
         {
           heading: 'Pokus s kotoučem',
           p: [
-            'Na vodorovném kotouči vypustíme z bodu A kouli konstantní rychlostí. Stojí-li kotouč, koule opíše přímku. Otáčí-li se, posune se kotouč pod koulí a na něm zůstane **zakřivená stopa**: vůči kotouči koule uhýbá.',
-            'Zrychlení, které tuto odchylku způsobuje, je $a_C = 2v\\omega$. Zapni a vypni rotaci a porovnej přímou dráhu s uchýlenou stopou. Kotouč se točí proti směru hodinových ručiček jako severní polokoule při pohledu shora a koule uhýbá **doprava**.',
-            'Přepni na jižní polokouli a odchylka se obrátí doleva.',
+            'Na vodorovném kotouči vypustíme z bodu A kouli konstantní rychlostí $v$. Stojí-li kotouč, koule opíše přímku. Otáčí-li se, posune se kotouč pod koulí a na něm zůstane **zakřivená stopa**: vůči kotouči koule uhýbá.',
+            'Za čas $t$ je koule ve vzdálenosti $r = r_0 + vt$ od středu a kotouč se otočí o úhel $\\omega t$. Odchylka od původního směru roste jako $z = z_0 + (z_0 + vt)\\,\\omega t$. První derivace dá rychlost $r_0\\omega + 2v\\omega t$ a druhá zrychlení, **Coriolisovo zrychlení**.',
+            'Zapni a vypni rotaci a porovnej přímou dráhu s uchýlenou stopou. Kotouč se točí proti směru hodinových ručiček jako severní polokoule při pohledu shora a koule uhýbá **doprava**. Přepni na jižní polokouli a odchylka se obrátí doleva.',
+          ],
+        },
+        {
+          heading: 'Vektorově',
+          p: [
+            'Zrychlení je $a_C = 2v_1\\omega$, kde $v_1$ je složka rychlosti kolmá k ose rotace. Obecně závisí na úhlu $\\alpha$ mezi rychlostí a osou.',
+            'Vektor úhlové rychlosti se na Zemi rozkládá na dvě části, jak ukazuje další oddíl.',
           ],
         },
         {
           heading: 'Na Zemi',
           p: [
-            'Pohyb po zemském povrchu ovlivňuje jen složka úhlové rychlosti kolmá k povrchu, $\\omega_Z \\sin\\varphi$. Proto je uchylující síla nulová na rovníku a největší na pólech.',
-            'Každé pohybující se těleso se na severní polokouli odchyluje doprava, na jižní doleva.',
+            'Úhlová rychlost zemské rotace se v místě o šířce $\\varphi$ rozloží na složku **kolmou k povrchu**, $\\omega_1 = \\omega_Z \\sin\\varphi$, a složku **vodorovnou**, $\\omega_2 = \\omega_Z \\cos\\varphi$.',
+            'Pohyb po povrchu ovlivňuje jen složka $\\omega_1$. Proto je uchylující síla nulová na rovníku a největší na pólech.',
+            'Každé pohybující se těleso se na severní polokouli odchyluje ve směru pohybu doprava, na jižní doleva.',
           ],
         },
         {
           heading: 'Foucaultovo kyvadlo',
           p: [
-            'Kyvadlo si drží rovinu kyvu, zatímco se pod ním otáčí Země. Na pólu se rovina otočí o 360° za hvězdný den, tedy o 15° za hodinu. V obecné šířce je to $15° \\cdot \\sin\\varphi$ za hodinu a na rovníku se rovina neotáčí vůbec.',
+            'Kyvadlo si drží rovinu kyvu, zatímco se pod ním otáčí Země. Na severním pólu se rovina otáčí od východu k západu, protože se povrch otáčí opačně úhlovou rychlostí $\\omega_1 = \\omega_Z = 360° / T$, tedy o 15° za hvězdnou hodinu.',
+            'V obecné šířce je to $15° \\cdot \\sin\\varphi$ za hodinu. Na rovníku je $\\omega_1 = 0$ a rovina se neotáčí vůbec. Posuň šířku a sleduj graf: modrá křivka je $\\omega_1$, žlutá $\\omega_2$ (obě v jednotkách $\\omega_Z$).',
+          ],
+        },
+        {
+          heading: 'Odchylka padajících těles',
+          p: [
+            'Volně padající těleso se odchyluje k východu. Na rovníku tento jev nevzniká. Je to třetí přímý důkaz rotace Země.',
           ],
         },
         {
@@ -103,8 +138,11 @@ export const cs = {
         rotate: { label: 'Kotouč se otáčí' },
         south: { label: 'Jižní polokoule' },
         launch: { label: 'Vypustit kouli' },
+        lat: { label: 'Zeměpisná šířka' },
       },
-      readouts: { dir: 'Odchylka stopy' },
+      readouts: { dir: 'Odchylka stopy', foucault: 'Otáčení roviny kyvu', share: 'Coriolisova síla proti pólu' },
+      plots: { omega: 'Složky úhlové rychlosti Země podle šířky, v jednotkách $\\omega_Z$. Svislá čára je zvolená šířka.' },
+      axes: { y: '× ωZ' },
       caption: 'Pohled shora. Rotace kotouče je mnohonásobně rychlejší než rotace Země, aby byl účinek vidět.',
       labels: { start: 'A', straight: 'přímá dráha', trace: 'stopa na kotouči', right: 'doprava', left: 'doleva', none: 'žádná' },
     },
@@ -211,28 +249,38 @@ export const cs = {
         {
           heading: 'Precese',
           p: [
-            'Země není dokonalá koule, na rovníku má přebytek hmoty. Gravitace Slunce a Měsíce na něj působí dvojicí sil a osa rotace opisuje **plášť dvojkužele** s vrcholem ve středu Země. Na lunisolární precesi se Slunce podílí asi 60 %, Měsíc 40 %. K tomu přistupuje planetární precese, způsobená hlavně Jupiterem.',
-            'Jeden oběh trvá asi **26 000 let** (platónský rok). Světový pól se posune o 1° za 72 let. Polárka je tedy jen dočasná: nejblíže pólu byla roku 2013 (27′) a za zhruba 12 000 let ji vystřídá Vega.',
+            'Kdyby byla Země homogenní koule (nebo koule ze sférických vrstev stejné hustoty), měla by osa i perioda rotace stálé. Země je ale rotační elipsoid a na rovníku má přebytek hmoty. Gravitace Slunce a Měsíce na něj působí dvojicí sil a osa rotace opisuje **plášť dvojkužele** s vrcholem ve středu Země.',
+            'Precese má tři části. **Lunisolární** (Slunce 60 %, Měsíc 40 %) je hlavní. **Planetární** způsobuje hlavně Jupiter. Jejich součet je **celková** (generální) precese.',
+            'Jeden oběh trvá asi **26 000 let** (platónský rok), přesněji 25 800 let. Světový pól se posune o 1° za 72 let. Polárka je tedy jen dočasná: nejblíže pólu byla roku 2013 (27′) a za zhruba 12 000 let ji vystřídá Vega. Pól se nevrátí úplně přesně na stejné místo.',
           ],
         },
         {
           heading: 'Nutace',
           p: [
-            'Na pomalý pohyb osy se skládají drobné kmity kolem střední polohy, **nutace**, s periodou 18,66 roku. Souvisí s otáčením uzlové přímky měsíční dráhy, takže jde hlavně o vliv Měsíce.',
+            'Nutace jsou kmity volně rotujícího setrvačníku, jehož osa rotace není souměrná s rozložením hmoty. Na pomalý pohyb osy se skládají drobné kolísání pólu kolem střední polohy, s periodou 18,66 roku. Souvisí s otáčením uzlové přímky měsíční dráhy, takže jde hlavně o vliv Měsíce.',
             'Skutečné kmity mají jen asi 9″ ve sklonu osy a 17″ v ekliptikální délce. V modelu jsou asi tisíckrát zvětšené a zrychlené, aby byly vidět.',
           ],
         },
         {
           heading: 'Důsledky',
           p: [
-            'Mění se poloha světového pólu a **jarního bodu**. Začátky ročních období se proto pomalu posouvají vůči hvězdám, tropický rok je asi o 20 minut kratší než siderický a mění se souřadnice hvězd (ekliptikální délka, deklinace, rektascenze). Za desítky tisíc let se změní i vzhled oblohy.',
+            'Mění se poloha světového pólu a také poloha **bodů rovnodennosti**, protože se mění poloha světového rovníku a ekliptiky. Na počátku roku jsou ekliptika $E_0$, rovník $r_0$ a jarní bod $\\gamma_0$, po roce jsou jiné. Lunisolární precese posune jarní bod jedním směrem, planetární ho ještě poopraví.',
+            'Začátky astronomických ročních období se proto pomalu posouvají vůči hvězdám. Vzhled nebeské sféry se mění: za desítky tisíc let už neuvidíme například Orion. Tropický rok je asi o 20 minut kratší než siderický, protože o tolik se jarní bod posune za rok. Mění se také souřadnice hvězd (ekliptikální délka, deklinace, rektascenze).',
+            'V modelu je jarní bod vyznačen na ekliptice. Posuň čas a sleduj, jak se s pólem otáčí přímka rovnodenností.',
           ],
         },
         {
           heading: 'Pohyby pólů po povrchu',
           p: [
-            'Osa rotace a osa symetrie Země nesplývají, a tak se póly vůči povrchu drobně pohybují. Chandlerova perioda trvá 14 měsíců (pružnost Země), Eulerova 12 měsíců (sezónní přesuny vzduchu a vody).',
-            'Dlouhodobě je posouvá **pólová síla**. Je úměrná $\\sin 2\\varphi$, takže je nulová na pólech i rovníku a největší na 45° šířky.',
+            'Osa rotace a osa symetrie Země nesplývají, a tak se zemské těleso posouvá vůči ose rotace a póly se po povrchu drobně pohybují. Tyto krátkodobé pohyby sleduje Mezinárodní služba pro pohyby pólů.',
+            'Pohyb má periodický charakter. **Chandlerova perioda** trvá 14 měsíců a plyne z pružnosti Země (perioda volné nutace). **Eulerova perioda** trvá 12 měsíců a způsobují ji sezónní změny množství vzduchu a vody. Obě se skládají, jak ukazuje graf.',
+          ],
+        },
+        {
+          heading: 'Pólová síla',
+          p: [
+            'Dlouhodobě póly posouvá **pólová síla**. Je úměrná výšce desky a $\\sin 2\\varphi$, takže je nulová na pólech i na rovníku a největší na 45° s. š.',
+            'Podle ní se litosférické desky posouvají směrem k rovníku, rychlostí v centimetrech za rok, tedy asi o 1000 km za 10 milionů let. Spolu se slapovými silami jsou to dvě základní síly pohybu desek.',
           ],
         },
       ],
@@ -240,9 +288,13 @@ export const cs = {
         time: { label: 'Čas od dneška' },
         nutation: { label: 'Zvětšená nutace' },
       },
-      readouts: { year: 'Rok', star: 'Pól míří k' },
+      readouts: { year: 'Rok', star: 'Pól míří k', vernal: 'Posun jarního bodu' },
+      plots: {
+        wobble: 'Schematický pohyb pólu za 7 let. Chandlerova složka (14 měsíců) a Eulerova (12 měsíců) se střídavě sčítají a ruší.',
+        force: 'Velikost pólové síly podle šířky (relativně).',
+      },
       caption: 'Sklon osy je skutečný. Nutace je zvětšena asi tisíckrát.',
-      labels: { polaris: 'Polárka', vega: 'Vega', thuban: 'Thuban', polarisDat: 'Polárce', vegaDat: 'Vegě', thubanDat: 'Thubanu', none: 'žádné jasné hvězdě', ecliptic: 'rovina ekliptiky', path: 'dráha pólu' },
+      labels: { polaris: 'Polárka', vega: 'Vega', thuban: 'Thuban', polarisDat: 'Polárce', vegaDat: 'Vegě', thubanDat: 'Thubanu', none: 'žádné jasné hvězdě', ecliptic: 'rovina ekliptiky', path: 'dráha pólu', vernal: 'jarní bod' },
     },
     tides: {
       nav: 'Slapy',

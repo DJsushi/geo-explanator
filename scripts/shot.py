@@ -11,7 +11,7 @@ with sync_playwright() as p:
     logs = []
     pg.on('console', lambda m: logs.append(f'{m.type}: {m.text}') if m.type in ('error', 'warning') else None)
     pg.on('pageerror', lambda e: logs.append(f'pageerror: {e}'))
-    pg.goto('http://127.0.0.1:5173/'); pg.wait_for_load_state('networkidle'); pg.wait_for_timeout(1500)
+    pg.goto(os.environ.get('URL', 'http://127.0.0.1:5173/')); pg.wait_for_load_state('networkidle'); pg.wait_for_timeout(1500)
     for s in steps:
         parts = s.split(':', 2)
         key = parts[0]; idx = int(parts[1]) if len(parts) > 1 and parts[1] else 0

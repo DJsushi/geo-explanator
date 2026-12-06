@@ -211,38 +211,99 @@ export const cs = {
         {
           heading: 'Odkud se slapy berou',
           p: [
-            'Měsíc přitahuje blízkou stranu Země silněji než střed a vzdálenou stranu slaběji. Rozdíl sil natahuje Zemi do **přílivového elipsoidu** se dvěma vzdutími: pod Měsícem a na opačné straně. Na odvrácené straně k tomu přispívá odstředivá síla pohybu Země kolem společného těžiště se Měsícem.',
-            'Slapové zrychlení klesá s třetí mocninou vzdálenosti. Proto Měsíc, byť mnohem lehčí, působí asi dvakrát silněji než Slunce.',
+            'Vzájemná gravitace těles sluneční soustavy mění jejich rotaci i oběh a periodicky je deformuje. Na Zemi se uplatňuje hlavně **Měsíc**: je lehký, ale velmi blízko. Slunce je sice těžké, ale daleko, a ostatní tělesa jsou zanedbatelná.',
+            'Země a Měsíc obíhají kolem společného těžiště, **barycentra**, které leží uvnitř Země v plášti. Vzniká odstředivá síla, která je všude v Zemi stejně velká a ve středu Země se rovná přitažlivosti Měsíce.',
+            'Měsíc přitahuje blízkou stranu Země (bod Z) silněji než střed (S) a vzdálenou stranu (N) slaběji. Po odečtení stejné odstředivé síly zbývají dvě stejně velké slapové síly, které míří opačně. Voda se proto vzdouvá pod Měsícem i na opačné straně a stéká z oblasti pólů k rovníku.',
+            'Vzniká **přílivový elipsoid**, stav statické rovnováhy. Při jednom oběhu Měsíce kolem Země udělá elipsoid přesně jednu otočku kolem své osy.',
+          ],
+        },
+        {
+          heading: 'Slapové působení Slunce',
+          p: [
+            'Slapové zrychlení klesá s třetí mocninou vzdálenosti, proto je Slunce asi 2krát slabší než Měsíc. Má na dmutí jen pozměňující vliv: mění jeho průběh, intenzitu a dobu výskytu.',
+            'Vzorec je stejný jako u Měsíce, jen s hmotností Slunce a jeho vzdáleností. Symbol $r_Z$ je poloměr Země.',
           ],
         },
         {
           heading: 'Skočný a hluchý příliv',
           p: [
-            'Slunce vytváří vlastní, slabší elipsoid. Kolem novu a úplňku se oba sčítají: nastává **skočný příliv**. V první a poslední čtvrti se částečně ruší: nastává **hluchý příliv**.',
+            'Slunce vytváří vlastní, slabší elipsoid. Kolem novu a úplňku (syzygií) se oba sčítají: nastává **skočný příliv**. V první a poslední čtvrti se částečně ruší: nastává **hluchý příliv**.',
+            'Amplituda přílivu se mění během synodického měsíce podle fází Měsíce. Tomu říkáme **půlroční nerovnost**, má periodu 14,8 dne, tedy polovinu synodického měsíce.',
             'Posuň fázi Měsíce a sleduj tvar hladiny. Amplituda je v poměru k samotnému Měsíci.',
+          ],
+        },
+        {
+          heading: 'Základní pojmy',
+          p: [
+            '**Velká voda** je největší výška přílivu, **malá voda** nejmenší. **SUM** je střední úroveň moře, **0H** (nula hlubin) je hladina, od které se měří hloubky a výška vody.',
+            '**Výška přílivu** je poloha hladiny vůči nule hlubin. **Amplituda přílivu** je výška velké nebo malé vody nad SUM. **Interval dmutí** je čas mezi kulminací Měsíce a maximem nejbližší velké vody.',
+            'Když jsou během dne dvě velké vody, rozlišujeme **vysokou (B1)** a **nízkou (B2)** velkou vodu a stejně **vysokou (C1)** a **nízkou (C2)** malou vodu. Rozdíl mezi nimi je **denní nerovnost** velkých a malých vod (D1, D2).',
+            'Bod na Zemi se vrátí pod stejnou hvězdu za siderický den, Měsíc se ale mezitím posune po dráze. Aby nastala další horní kulminace Měsíce, musí se Země otáčet o kus déle. Doba mezi dvěma kulminacemi je **lunární den: 24 h 50 min**. Přílivový elipsoid se otáčí spolu s Měsícem a voda mu stále dodržuje tvar.',
+          ],
+        },
+        {
+          heading: 'Nerovnosti přílivu',
+          p: [
+            'Kdyby dráha Měsíce ležela v rovině ekliptiky, žádné nerovnosti by nebyly. Měsíční dráha ale svírá s ekliptikou 5°9′, takže **deklinace Měsíce** kolísá od −28°36′ do +28°36′. Deklinace Slunce je od −23°27′ do +23°27′. Navíc se mění vzdálenosti Měsíce a Slunce od Země.',
+            'Když má Měsíc největší kladnou deklinaci, je přílivový elipsoid nakloněný. Na rovníku je hladina stejná jako při nulové deklinaci: pravidelný půldenní příliv. Za šířkou přibližně 61,5° (je to 90° minus deklinace Měsíce) je jen jeden příliv a jeden odliv za den. Mezi tím jsou dvě velké vody nestejně vysoké.',
+            'Měsíc obíhá po elipse. V přízemí je slapová síla asi o 40 % větší než v odzemí. Z toho vzniká **paralaktická nerovnost** v průběhu siderického měsíce.',
+            'Nastav deklinaci Měsíce (nejvíc 28,5°) a šířku pozorovatele. Žluté kružnice jsou mezní šířky, azurová je tvé místo.',
           ],
         },
         {
           heading: 'Typy přílivů',
           p: [
-            'Půldenní příliv má dvě velké a dvě malé vody za 12 h 50 min. Denní příliv má jednu velkou a jednu malou vodu a nastává hlavně při velké deklinaci Měsíce. Dále existují smíšené a anomální (mělčinové) přílivy.',
-            'Výška přílivu závisí na pobřeží. Teoreticky je asi 0,8 m, v zálivu Fundy ale 15 až 20 m. Využívají ji přílivové elektrárny, první stála na řece La Rance ve Francii.',
+            '**Půldenní** příliv má dvě velké a dvě malé vody, perioda je 12 h 25 min (polovina lunárního dne). Denní nerovnost se téměř neprojeví, výrazná je půlměsíční nerovnost.',
+            '**Denní** příliv má jednu velkou a jednu malou vodu. Největší amplituda je po největší deklinaci Měsíce (tropický příliv), nejmenší při průchodu Měsíce rovníkem (rovnodennostní příliv).',
+            '**Anomální** (mělčinový) příliv je například čtvrtdenní: čtyři velké a malé vody za den.',
+            '**Smíšené** přílivy jsou dva druhy. U nepravidelného půldenního se během lunárního dne objeví dvě velké a dvě malé vody a s deklinací Měsíce roste denní nerovnost. U nepravidelného denního je jedna velká a jedna malá voda, a když Měsíc přechází rovník, vznikne na několik dní druhá velká voda.',
           ],
         },
         {
-          heading: 'Kůra, atmosféra a rotace Země',
+          heading: 'Vliv pobřeží',
           p: [
-            'Slapy zvedají i zemskou kůru a pohybují atmosférou. Slapové tření zároveň zpomaluje rotaci Země, den se proto prodlužuje a kalendář potřebuje korekce. Totéž dříve zpomalilo Měsíc, a proto k nám míří vždy stejná strana.',
+            'Maximum přílivu se na místě opožďuje za kulminací Měsíce a Slunce často o několik hodin, protože se zpožďuje pohyb vodních částic. Interval dmutí při syzygiích se nazývá **přístavní čas**.',
+            'Teoretická výška přílivu je v průměru 0,8 m, v zálivu Fundy ale 15 až 20 m. Příliv tvoří přílivové plošiny, **vaty**, a pohání přílivové a odlivové proudy.',
+            'Přílivová vlna jde proti proudu řek (na Labi 150 km až po Geesthacht). Mořská voda je hustší a teče do řeky u dna, někde se tvoří přílivový příboj, třeba **pororoca** na Amazonce.',
+            '**Bouřlivý příboj** vzniká, když se astronomický příliv spojí s větrem. V některých katastrofách při něm zahynulo mnoho lidí.',
+          ],
+        },
+        {
+          heading: 'Využití slapů',
+          p: [
+            'Každý přístav má znát své **konstanty přílivu**, tedy přístavní čas a výšku přílivu. Mělké přístavy jsou totiž pro lodě přístupné jen při přílivu. Spojnice stejných přístavních časů na mapě jsou **izorhachie** a ukazují postup přílivové vlny.',
+            'Přílivové elektrárny stojí na přehradní hrázi přes řeku, turbíny pohání voda, která teče na jednu nebo na druhou stranu. Ideální je příliv vysoký 5 až 10 m. První stála ve Francii na řece La Rance u Saint-Malo.',
+          ],
+        },
+        {
+          heading: 'Slapy kůry a atmosféry',
+          p: [
+            'Slapy zvedají i zemskou kůru, nejčastěji svisle. Mění se hodnota tíže (Měsíc 1,3, Slunce 0,6, vždy v jednotkách $10^{-6}$ m·s⁻²) a svislice se vychyluje o 0,018″ (Měsíc) a 0,008″ (Slunce). Tíži měří **gravimetry**. S pólovou silou jde o dvě základní síly, které pohybují litosférickými deskami.',
+            'Slapové zrychlení při skočném přílivu může uvolnit energii a vyvolat zemětřesení. Vliv ostatních planet je zanedbatelný.',
+            'Atmosféra má také slapy, tam se ale víc než Měsíc uplatňuje Slunce a ohřev vzduchu. Tlak kolísá hlavně v rovníkových oblastech s dvanáctihodinovým cyklem. Přílivový vítr má u země jen cm·s⁻¹, ve výšce 80 až 110 km (mezosféra) 10 až 50 m·s⁻¹.',
+          ],
+        },
+        {
+          heading: 'Zpomalení rotace a librace Měsíce',
+          p: [
+            'Měsíc působí na Zemi silami F₁ a F₂. F₁ částečně brzdí rotaci Země a F₂ ji částečně urychluje. Bod blíž k Měsíci má ale větší sílu, výslednice proto míří proti směru rotace a Zemi **zpomaluje**. Za 50 let se tím nasbírá asi 25 s, které se musí přidávat do kalendáře.',
+            'Stejně se zpomalil Měsíc a má **vázanou rotaci**: ze Země vidíme vždy jen jednu jeho stranu. Měsíc se při oběhu mírně kývá, tomu říkáme **librace**, a díky ní vidíme až 59 % jeho povrchu.',
+            'Librace je **fyzická** (Měsíc není koule), **optická** v délce a v šířce, a **paralaktická** (pozorovatel se pohybuje s rotující Zemí).',
           ],
         },
       ],
       controls: {
         phase: { label: 'Fáze Měsíce' },
         spin: { label: 'Rotace Země' },
+        dec: { label: 'Deklinace Měsíce' },
+        lat: { label: 'Šířka pozorovatele' },
       },
-      readouts: { amp: 'Amplituda přílivu', kind: 'Příliv' },
+      readouts: { amp: 'Amplituda přílivu', kind: 'Příliv', crit: 'Mezní šířka jednodenního dmutí', type: 'Příliv na tvé šířce' },
       caption: 'Elipsoid je zvětšen a Měsíc leží blíž, než odpovídá měřítku. Slunce je ve skutečnosti 400krát dál.',
-      labels: { moon: 'Měsíc', sun: 'Slunce, velmi daleko', spring: 'skočný', neap: 'hluchý', between: 'přechodný', new: 'nov', full: 'úplněk', quarter: 'čtvrť' },
+      labels: {
+        moon: 'Měsíc', sun: 'Slunce, velmi daleko', spring: 'skočný', neap: 'hluchý', between: 'přechodný', new: 'nov', full: 'úplněk', quarter: 'čtvrť',
+        semidiurnal: 'pravidelný půldenní', unequal: 'půldenní s nestejnými vodami', diurnal: 'denní',
+      },
     },
     seismic: {
       nav: 'Stavba Země a seismické vlny',

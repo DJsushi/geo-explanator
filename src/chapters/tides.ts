@@ -14,10 +14,27 @@ let earthBody: THREE.Mesh
 let ocean: THREE.Mesh
 let wire: THREE.LineSegments
 let moon: THREE.Mesh
+let orbit: THREE.LineLoop
+let critN: THREE.LineLoop
+let critS: THREE.LineLoop
+let mine: THREE.LineLoop
 let unit: Float32Array
 const sunDir = new THREE.Vector3(1, 0, 0)
 const moonDir = new THREE.Vector3()
 const n = new THREE.Vector3()
+const RAD = Math.PI / 180
+
+/** latitude circle on the solid Earth: unit circle, scaled and lifted by update */
+function parallel(color: number, opacity: number) {
+  const pts = Array.from({ length: 129 }, (_, i) => new THREE.Vector3(Math.cos((i / 128) * 2 * Math.PI), 0, Math.sin((i / 128) * 2 * Math.PI)))
+  return new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color, transparent: true, opacity }))
+}
+function setParallel(l: THREE.LineLoop, latDeg: number) {
+  const c = Math.cos(latDeg * RAD)
+  l.scale.set(c * 1.01, 1, c * 1.01)
+  l.position.y = Math.sin(latDeg * RAD) * 1.01
+  l.visible = c > 0.02
+}
 
 /** equatorial tide height at angle a (Moon at angle alpha from the Sun), in units of the Moon-only bulge */
 const height = (a: number, alpha: number) => P2(Math.cos(a - alpha)) + SUN_RATIO * P2(Math.cos(a))
@@ -53,11 +70,15 @@ const mod: ChapterModule = {
     wire = new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: COLORS.cool, transparent: true, opacity: 0.35 }))
     scene.add(ocean, wire)
 
-    const orbit = new THREE.LineLoop(
+    orbit = new THREE.LineLoop(
       new THREE.BufferGeometry().setFromPoints(Array.from({ length: 128 }, (_, i) => new THREE.Vector3(Math.cos((i / 128) * 2 * Math.PI) * R_MOON, 0, Math.sin((i / 128) * 2 * Math.PI) * R_MOON))),
       new THREE.LineBasicMaterial({ color: COLORS.paper, transparent: true, opacity: 0.18 }),
     )
     scene.add(orbit)
+    critN = parallel(COLORS.amber, 0.9)
+    critS = parallel(COLORS.amber, 0.9)
+    mine = parallel(COLORS.cool, 1)
+    scene.add(critN, critS, mine)
     moon = new THREE.Mesh(new THREE.SphereGeometry(0.27, 32, 24), new THREE.MeshStandardMaterial({ color: 0xcfc8b8, roughness: 1 }))
     scene.add(moon)
     ctx.label(L.moon, moon).offset = new THREE.Vector3(0.3, 0, 0)
@@ -73,8 +94,17 @@ const mod: ChapterModule = {
   update(dt) {
     if (ctx.params.spin) earthBody.rotation.y += ctx.motion * dt * 0.5
     const alpha = ctx.params.phase * 2 * Math.PI // 0 = new moon (Moon on the Sun's side)
-    moonDir.set(Math.cos(alpha), 0, -Math.sin(alpha))
+    const dec = ctx.params.dec * RAD
+    moonDir.set(Math.cos(dec) * Math.cos(alpha), Math.sin(dec), -Math.cos(dec) * Math.sin(alpha))
     moon.position.copy(moonDir).multiplyScalar(R_MOON)
+    // the Moon keeps its declination: its path is a small circle parallel to the equator
+    orbit.scale.set(Math.cos(dec), 1, Math.cos(dec))
+    orbit.position.y = R_MOON * Math.sin(dec)
+    // parallels beyond 90° − δ see one tide a day
+    const crit = 90 - ctx.params.dec
+    setParallel(critN, crit)
+    setParallel(critS, -crit)
+    setParallel(mine, ctx.params.lat)
 
     // displace ocean vertices: r = r0 + A [P2(cos θM) + 0.46 P2(cos θS)]
     const pos = ocean.geometry.attributes.position as THREE.BufferAttribute
@@ -98,6 +128,10 @@ const mod: ChapterModule = {
     const L = t.chapters.tides.labels
     ctx.setReadout('amp', `${fmt(amp * 100)} ${t.units.percent}`)
     ctx.setReadout('kind', c2 > 0.7 ? L.spring : c2 < -0.7 ? L.neap : L.between)
+    ctx.setReadout('crit', `${fmt(crit, 1)}${t.units.deg}`)
+    const dayOnly = ctx.params.lat >= crit && ctx.params.dec > 0.5
+    const unequal = ctx.params.lat > 0.5 && ctx.params.dec > 0.5
+    ctx.setReadout('type', dayOnly ? L.diurnal : unequal ? L.unequal : L.semidiurnal)
   },
 
   dispose() {},
@@ -108,7 +142,7 @@ const def: ChapterDef = {
   module: mod,
   controls: [
     {
-      id: 'phase', kind: 'range', section: 1, min: 0, max: 1, step: 0.005, value: 0,
+      id: 'phase', kind: 'range', section: 2, min: 0, max: 1, step: 0.005, value: 0,
       format: (v) => {
         const L = t.chapters.tides.labels
         const eps = 0.03
@@ -118,9 +152,14 @@ const def: ChapterDef = {
         return `${fmt(v * 29.53, 1)} ${t.units.day}`
       },
     },
-    { id: 'spin', kind: 'toggle', section: 1, value: 1 },
+    { id: 'spin', kind: 'toggle', section: 2, value: 1 },
+    { id: 'dec', kind: 'range', section: 4, min: 0, max: 28.5, step: 0.5, value: 0, format: (v) => `${fmt(v, 1)}${t.units.deg}` },
+    { id: 'lat', kind: 'range', section: 4, min: 0, max: 90, step: 1, value: 45, format: (v) => `${fmt(v)}${t.units.deg}` },
   ],
-  formulas: [{ section: 0, tex: '\\gamma_M = \\frac{2\\,G\\,M_M\\,r_Z}{r^3}' }],
-  readouts: [{ id: 'amp', section: 1 }, { id: 'kind', section: 1 }],
+  formulas: [
+    { section: 0, tex: '\\gamma_M = \\frac{2\\,G\\,M_M\\,r_Z}{r^3}' },
+    { section: 1, tex: '\\gamma_S = \\frac{2\\,G\\,M_S\\,r_Z}{r^3}' },
+  ],
+  readouts: [{ id: 'amp', section: 2 }, { id: 'kind', section: 2 }, { id: 'crit', section: 4 }, { id: 'type', section: 4 }],
 }
 export default def

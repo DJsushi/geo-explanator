@@ -96,7 +96,7 @@ const mod: ChapterModule = {
       scene.add(m)
       ctx.label(L[s.key], m, 'accent', new THREE.Vector3()).offset = new THREE.Vector3(0, 0.1, 0)
     })
-    ctx.label(L.ecliptic, new THREE.Vector3(0, 0, 3.3), 'sm mid')
+    ctx.label(L.ecliptic, new THREE.Vector3(3.3, -0.3, 0), 'sm')
     ctx.label(L.path, dirOf(EPS, 2.4).multiplyScalar(RS), 'cool sm')
   },
 

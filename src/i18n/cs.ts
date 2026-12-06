@@ -66,7 +66,7 @@ export const cs = {
           heading: 'Důsledky rotace',
           p: [
             'Rotace způsobuje **vychylování pohybujících se objektů** (Coriolisova síla), **střídání dne a noci** s denním rytmem dějů a denním chodem meteorologických prvků, **pohyb slapové vlny** a **zdánlivý pohyb nebeské sféry**.',
-            'Zmenšuje také **polární zploštění Země**, tedy tvar planety.',
+            'Rotace také dává Zemi její **tvar**: odstředivá síla vytváří rovníkové vzdutí a polární zploštění. Jak se rotace zpomaluje, zploštění se pomalu zmenšuje.',
           ],
         },
         {
@@ -94,7 +94,7 @@ export const cs = {
           heading: 'Pokus s kotoučem',
           p: [
             'Na vodorovném kotouči vypustíme z bodu A kouli konstantní rychlostí $v$. Stojí-li kotouč, koule opíše přímku. Otáčí-li se, posune se kotouč pod koulí a na něm zůstane **zakřivená stopa**: vůči kotouči koule uhýbá.',
-            'Za čas $t$ je koule ve vzdálenosti $r = r_0 + vt$ od středu a kotouč se otočí o úhel $\\omega t$. Odchylka od původního směru roste jako $z = z_0 + (z_0 + vt)\\,\\omega t$. První derivace dá rychlost $r_0\\omega + 2v\\omega t$ a druhá zrychlení, **Coriolisovo zrychlení**.',
+            'Za čas $t$ je koule ve vzdálenosti $r = r_0 + vt$ od středu a kotouč se otočí o úhel $\\omega t$. Odchylka od původního směru roste jako $z = z_0 + (r_0 + vt)\\,\\omega t$. První derivace dá rychlost $r_0\\omega + 2v\\omega t$ a druhá zrychlení, **Coriolisovo zrychlení**.',
             'Zapni a vypni rotaci a porovnej přímou dráhu s uchýlenou stopou. Kotouč se točí proti směru hodinových ručiček jako severní polokoule při pohledu shora a koule uhýbá **doprava**. Přepni na jižní polokouli a odchylka se obrátí doleva.',
           ],
         },
@@ -395,7 +395,7 @@ export const cs = {
       caption: 'Elipsoid je zvětšen a Měsíc leží blíž, než odpovídá měřítku. Slunce je ve skutečnosti 400krát dál.',
       labels: {
         moon: 'Měsíc', sun: 'Slunce, velmi daleko', spring: 'skočný', neap: 'hluchý', between: 'přechodný', new: 'nov', full: 'úplněk', quarter: 'čtvrť',
-        semidiurnal: 'pravidelný půldenní', unequal: 'půldenní s nestejnými vodami', diurnal: 'denní',
+        semidiurnal: 'půldenní pravidelný', unequal: 'půldenní nestejný', diurnal: 'denní',
       },
     },
     seismic: {

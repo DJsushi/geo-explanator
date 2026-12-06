@@ -32,7 +32,7 @@ Requires Node 20+ and a browser with WebGL.
 
 ## Checking the page by screenshot
 
-`scripts/shot.py` opens the dev server (`http://127.0.0.1:5173/`), scrolls `#ch-<key> section[n]` into view,
+`scripts/shot.py` opens the dev server (`http://localhost:5173/`), scrolls `#ch-<key> section[n]` into view,
 optionally runs a JS snippet, saves `shots/<prefix>-<key><n>.png` and prints console errors. Start `npm run dev` first.
 
 ```sh
@@ -44,5 +44,5 @@ REDUCED=1 python scripts/shot.py 1440 900 r seismic:1     # prefers-reduced-moti
 ```
 
 Environment: `CHROMIUM` (path to the browser, default: `chromium` on PATH), `SHOT_DIR` (default `shots/`),
-`REDUCED=1`, `URL` (default `http://127.0.0.1:5173/`). Chromium is launched with `--use-angle=swiftshader --enable-unsafe-swiftshader` so WebGL works
+`REDUCED=1`, `URL` (default `http://localhost:5173/`). Chromium is launched with `--use-angle=swiftshader --enable-unsafe-swiftshader` so WebGL works
 headless. The step syntax is `key:sectionIndex[:js]`; `top` scrolls to the page top.
